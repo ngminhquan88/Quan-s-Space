@@ -100,7 +100,7 @@ docker compose restart ghost
 
 ## Mã nguồn
 
-Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; tại thời điểm bắt đầu lượt kiểm tra ngày 12/12/2026, `main` và `origin/main` cùng ở `e47f60c`.
+Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; lượt cập nhật Mailpit/kiểm thử ngày 12/12/2026 đã được đẩy lên trong commit `91855df`.
 
 ## Trạng thái ngày 12/12/2026
 

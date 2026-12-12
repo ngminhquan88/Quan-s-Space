@@ -1,0 +1,101 @@
+# Bối cảnh dự án Quan's Space
+
+Cập nhật lần cuối ngày 11/12/2026.
+
+## Tổng quan
+
+Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản trị để soạn và xuất bản bài viết, quản lý thành viên và cấu hình SEO. Dự án dùng theme `moc-blog` và có ba bài viết mẫu để khởi tạo nội dung.
+
+## Cấu trúc thư mục
+
+```text
+.
+├── docker-compose.yml              # Dịch vụ Ghost và MySQL
+├── .env.example                    # Mẫu cấu hình cục bộ
+├── .env                            # Cấu hình cục bộ, được Git bỏ qua
+├── .gitignore
+├── package.json                    # Lệnh test và seed
+├── README.md                       # Hướng dẫn thiết lập và vận hành
+├── PROJECT_CONTEXT.md              # Bối cảnh và nhật ký tiến độ
+├── docs/                           # Kiến trúc, use case, test case, so sánh và hướng dẫn
+├── content/
+│   ├── sample-posts.json           # Ba bài viết mẫu
+│   └── themes/moc-blog/
+│       ├── *.hbs                   # Bố cục và mẫu trang Ghost
+│       ├── package.json            # Thông tin theme
+│       ├── partials/               # Đầu trang, chân trang, thẻ bài viết
+│       └── assets/                 # CSS và JavaScript của theme
+├── scripts/seed.mjs                # Nhập bài viết qua Ghost Admin API
+└── test/seed.test.mjs               # Kiểm thử trình nhập và dữ liệu mẫu
+```
+
+## Công nghệ sử dụng
+
+- Ghost CMS 6 và MySQL 8.0 chạy bằng Docker Compose.
+- Handlebars, CSS và JavaScript cho theme `moc-blog`.
+- Node.js và npm cho kiểm thử. Lệnh seed cần Node.js 20.6 trở lên để dùng `--env-file`.
+
+## Chức năng đã hoàn thành
+
+- Cấu hình Compose cho Ghost, MySQL và các volume lưu dữ liệu.
+- Mẫu giao diện cho trang chủ, bài viết, trang tĩnh và trang tìm kiếm. Theme có bố cục thích ứng và liên kết mở Ghost Portal.
+- Logo chữ `Q.` ở đầu và chân trang, chữ `Q` trên thẻ bài thiếu ảnh. Nội dung nhận diện trong template lấy tên từ `{{@site.title}}`.
+- Trình nhập ba bài viết mẫu. Trình nhập bỏ qua bài đã có cùng slug.
+- Ba bài kiểm thử cho JWT của Ghost Admin API, xử lý API key sai định dạng và dữ liệu mẫu.
+
+## Trạng thái triển khai và kiểm thử
+
+- Ghost và MySQL đã hoạt động, theme `moc-blog` đã được kích hoạt. Lần triển khai đã xác nhận tìm kiếm với từ khóa **công nghệ**, nhập và xuất bản ba bài mẫu, chạy lại seed mà không tạo bài trùng. Lệnh seed trong `package.json` đã được cấu hình dùng `node --env-file=.env` trước lần cập nhật nhận diện.
+- Sau khi khởi động lại riêng Ghost, trang chủ, `/search/`, `/about/` và bài mẫu về công nghệ trả HTTP 200. HTML xác nhận tên mới và logo `Q.` ở hai vị trí. Trang chủ và chỉ mục tìm kiếm đều có ba thẻ bài mẫu với ảnh mặc định chữ `Q`.
+- CSS đang phục vụ ưu tiên Times New Roman cho nhóm serif. Trên Windows, Georgia thường thiếu 92 trong 104 ký tự tiếng Việt được kiểm tra. Times New Roman thường, đậm, nghiêng và đậm nghiêng đều có đủ 104 ký tự. Kiểm tra cũng xác nhận Segoe UI thường, đậm và Arial thường có đủ các ký tự này.
+- `npm.cmd test` ngày 11/12/2026 đạt 3/3 trên Node.js 22.16.0.
+
+## Kiểm thử sau cập nhật nhận diện ngày 11/12/2026
+
+- Khởi động Docker Desktop và dùng các container, volume hiện có. Chrome headless kiểm tra trang chủ, Tìm kiếm, About và bài mẫu công nghệ ở 320, 390, 768 và 1440 px. Cả 16 tổ hợp có menu, hai dấu `Q.` và không tràn ngang. Đã xem ảnh trang chủ ở 320 và 1440 px, xác nhận Chrome thực sự dùng Times New Roman cho tiêu đề và Segoe UI cho đoạn giới thiệu. Các đích liên kết nội bộ được kiểm tra trả 200.
+- Sửa menu bị ẩn trên màn hình nhỏ, thêm trạng thái focus cho ô tìm kiếm và chuẩn hóa dấu tiếng Việt. Tìm kiếm có dấu, không dấu, Unicode dạng tách dấu, tag, truy vấn rỗng hoặc không khớp và phím tắt đã được kiểm tra trong Chrome.
+- Bỏ thẻ mô tả SEO dư. HTML sau sửa có một thẻ mô tả trên trang chủ và mỗi bài mẫu. `/about/` và `/search/` chưa có thẻ mô tả. Sitemap chính, bốn sitemap con và `robots.txt` trả 200.
+- Ghost Admin API tạo, sửa và đọc lại bài nháp `[QA 11/12/2026] Quan Space - draft check (edited)`. Nháp được giữ trong Admin, URL công khai trả 404. Members API trả 200 và cả ba nút Portal mở biểu mẫu email.
+- `npm.cmd test` đạt 3/3. Hai lần chạy seed đều tạo 0, bỏ qua 3. Admin API xác nhận mỗi slug mẫu chỉ có một bài đã xuất bản.
+
+## Còn cần xác minh
+
+- Giao diện trên thiết bị thật và trình duyệt khác, logo tải lên, thao tác xuất bản và lên lịch từ trình biên tập.
+- Gửi đăng ký Portal, nhận email xác thực, đăng nhập thành viên và gửi newsletter bằng hộp thư thử nghiệm.
+- Thu thập dữ liệu Web Analytics sau khi cấu hình Tinybird. Compose hiện chưa cấu hình Tinybird.
+- Lập chỉ mục SEO trên tên miền công khai. Nhập mô tả SEO cho About và Tìm kiếm trong Ghost Admin nếu cần thẻ mô tả riêng.
+
+## Đợt hoàn thiện ngày 11/12/2026
+
+- Ghost 6.82.0 và MySQL 8.0.46 sử dụng lại các volume hiện có. Cấu hình mặc định bind Ghost vào loopback. Docker Compose có override Mailpit, SMTP giao dịch và Caddy/HTTPS cho VPS.
+- Chrome và Edge kiểm tra tổng cộng 40 tổ hợp trang và chiều rộng. GScan phát hiện ba lỗi theme, đã bổ sung metadata tác giả và kiểu thẻ rộng/toàn vùng nội dung, đồng thời hỗ trợ tùy chọn ẩn tiêu đề trên trang tĩnh và sửa nhãn thời lượng đọc tiếng Việt.
+- Dữ liệu QA được dùng cho bài, trang, tag, ảnh, tác giả và thành viên. Scheduler ban đầu không phân giải được `localhost`. URL cấu hình `http://127.0.0.1:2368` giúp Ghost tự xuất bản bài QA khi đến lịch. Bài và trang QA được đưa về nháp. Hai lượt seed đều tạo 0, bỏ qua 3.
+- Portal đã thực hiện đăng ký và nhận thư xác thực qua Mailpit, đăng xuất và đăng nhập lại bằng thư riêng. Quản lý thành viên được đối chiếu bằng Admin API. Newsletter thật và Web Analytics còn thiếu Mailgun và Tinybird tương ứng.
+- About và Tìm kiếm có mô tả SEO tiếng Việt được lưu trong Ghost Admin. `/search/` phát `noindex,follow`, còn sitemap và robots.txt do Ghost quản lý. Việc lập chỉ mục công khai phụ thuộc domain và Search Console.
+- Đã kiểm tra cấu hình Caddy, tạo thử SQL dump và archive nội dung. VPS, cấp chứng chỉ trên domain thật và phục hồi toàn bộ chưa được xác minh. Workspace chưa có `.git`.
+- Kết quả từng ca nằm trong [bảng Test Case](docs/test-cases.md), các ảnh môi trường chính và đối chiếu nằm trong [danh sách ảnh](docs/screenshots/README.md).
+
+## Nhật ký công việc và các file đã chỉnh sửa
+
+| Ngày | Công việc | File đã chỉnh sửa | Kết quả |
+| --- | --- | --- | --- |
+| 10/12/2026 | Kiểm tra khả năng chạy dự án | `.env` | Tạo cấu hình cục bộ với hai mật khẩu ngẫu nhiên. Kiểm thử đạt 3/3. Docker chưa sẵn sàng. |
+| 10/12/2026 | Ghi lại bối cảnh và tiến độ | `PROJECT_CONTEXT.md` | Ghi nhận cấu trúc, chức năng, kết quả kiểm tra và các bước tiếp theo. |
+| 11/12/2026 | Cập nhật nhận diện Quan's Space, font tiếng Việt và tài liệu | `README.md`, `PROJECT_CONTEXT.md`, `content/themes/moc-blog/index.hbs`, `content/themes/moc-blog/page.hbs`, `content/themes/moc-blog/page-search.hbs`, `content/themes/moc-blog/post.hbs`, `content/themes/moc-blog/partials/header.hbs`, `content/themes/moc-blog/partials/footer.hbs`, `content/themes/moc-blog/partials/post-card.hbs`, `content/themes/moc-blog/assets/css/site.css`, `content/themes/moc-blog/package.json` | Kiểm thử đạt 3/3. Xác nhận nhận diện mới và CSS qua HTTP sau khi nạp lại Ghost. |
+| 11/12/2026 | Kiểm thử Ghost cục bộ, sửa menu mobile, tìm kiếm và SEO, bổ sung tài liệu | `content/themes/moc-blog/assets/css/site.css`, `content/themes/moc-blog/assets/js/site.js`, `content/themes/moc-blog/page-search.hbs`, `content/themes/moc-blog/default.hbs`, `README.md`, `PROJECT_CONTEXT.md`, `docs/architecture.md`, `docs/use-cases.md`, `docs/test-cases.md`, `docs/ghost-comparison.md`, `docs/user-guide.md` | Chrome kiểm tra 16 tổ hợp responsive và 3 nút Portal. Admin API kiểm tra nháp. `npm.cmd test` đạt 3/3 và hai lần seed tạo 0 bài. Xác minh sitemap, metadata và xử lý thẻ mô tả trùng. Các bước thủ công còn lại nằm trong bảng kiểm thử. |
+| 11/12/2026 | Giai đoạn 0. Tiếp nhận và kiểm tra dịch vụ | `PROJECT_CONTEXT.md` | Ghost 6.82.0, MySQL 8.0.46, Node 22.16.0. Workspace không có `.git`. |
+| 11/12/2026 | Giai đoạn 1. Responsive, logo, GScan và font | `content/themes/moc-blog/package.json`, `content/themes/moc-blog/assets/css/site.css`, `content/themes/moc-blog/page.hbs`, `content/themes/moc-blog/post.hbs`, `content/themes/moc-blog/partials/post-card.hbs` | Chrome và Edge đạt 40 tổ hợp, logo tải lên và fallback xác minh trên QA. GScan còn 3 cảnh báo và không còn lỗi. |
+| 11/12/2026 | Giai đoạn 2. Quản lý nội dung | `.env`, `.env.example`, `docker-compose.yml`, `scripts/seed.mjs`, `PROJECT_CONTEXT.md`, `docs/test-cases.md` | Xác minh bài, ảnh, tag, tác giả và trang. Scheduler dùng URL loopback dạng IP và đã tự xuất bản một bài QA khi đến hạn. |
+| 11/12/2026 | Giai đoạn 3. Thành viên và email | `compose.mailpit.yml`, `compose.smtp.yml`, `.env.example`, `docs/user-guide.md` | Đăng ký, xác thực, đăng nhập lại và đăng xuất qua Portal/Mailpit. Đọc newsletter và cập nhật thành viên QA, chưa gửi newsletter thật. |
+| 11/12/2026 | Giai đoạn 4. Analytics | `.env.example`, `docs/deployment.md` | Đối chiếu hướng dẫn Ghost Docker, chuẩn bị biến mẫu Tinybird. Chưa có workspace và token. |
+| 11/12/2026 | Giai đoạn 5. SEO | `content/themes/moc-blog/default.hbs`, `content/themes/moc-blog/page-search.hbs` | Sửa cài đặt mô tả About và Tìm kiếm trong Ghost. Kiểm tra 11 liên kết nội bộ, metadata, sitemap và `noindex`. Chờ domain công khai để xác minh Search Console. |
+| 11/12/2026 | Giai đoạn 6. Chuẩn bị VPS, bảo mật và sao lưu | `docker-compose.yml`, `compose.production.yml`, `deploy/Caddyfile`, `.env.example`, `.gitignore`, `docs/deployment.md`, `docs/security.md`, `docs/backup-restore.md` | Caddy và cấu hình Compose hợp lệ, SQL dump và archive tạo thành công. Chưa diễn tập restore toàn bộ hoặc cấp chứng chỉ thật. |
+| 11/12/2026 | Giai đoạn 7. Kiểm thử hệ thống | `docs/test-cases.md` | Unit test 3/3, hai lượt seed tạo 0 bài, kiểm tra HTTP, browser và Docker log. |
+| 11/12/2026 | Giai đoạn 8. Ảnh minh chứng | `docs/screenshots/README.md`, ảnh PNG được liệt kê trong file | Chụp blog, Ghost nguyên bản, Ghost Admin QA, Portal và kết quả lệnh. Không có ảnh đo lượt xem thật do thiếu Analytics. |
+| 11/12/2026 | Giai đoạn 9. Tài liệu và báo cáo | `README.md`, `PROJECT_CONTEXT.md`, `docs/architecture.md`, `docs/use-cases.md`, `docs/test-cases.md`, `docs/ghost-comparison.md`, `docs/user-guide.md`, `docs/deployment.md`, `docs/security.md`, `docs/backup-restore.md`, `docs/demo-script.md`, `docs/final-checklist.md`, `docs/report-content.md` | Bổ sung sơ đồ Mermaid, hướng dẫn vận hành, kịch bản demo và nội dung báo cáo môn Mã nguồn mở. |
+
+| 11/12/2026 | Đối chiếu lại yêu cầu bàn giao và chạy kiểm thử nhanh | `PROJECT_CONTEXT.md` | Ghost trả HTTP 200 cho 7 đường dẫn, `/search/` có `noindex,follow`. MySQL và Mailpit báo healthy, unit test đạt 3/3, seed hai lần tạo 0 và bỏ qua 3, thư mục minh chứng có 17 ảnh. Workspace vẫn thiếu `.git`. |
+
+## Cách cập nhật
+
+Sau mỗi lần hoàn thành công việc trong dự án, cập nhật ngày, các mục bị ảnh hưởng và thêm một dòng nhật ký. Ghi rõ các file đã chỉnh sửa, kết quả kiểm thử hoặc xác minh, lỗi còn tồn tại và bước tiếp theo. Với công việc chỉ kiểm tra, ghi rõ không có file dự án nào được chỉnh sửa ngoài nhật ký này. Giữ lịch sử các lần cập nhật và không ghi mật khẩu hay API key vào file.

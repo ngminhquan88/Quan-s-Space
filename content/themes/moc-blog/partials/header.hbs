@@ -1,0 +1,16 @@
+<a class="skip-link" href="#main-content">Bỏ qua đến nội dung</a>
+<header class="site-header wrap">
+    <a class="brand" href="{{@site.url}}" aria-label="{{@site.title}} — về trang chủ">
+        {{#if @site.logo}}
+            <img src="{{@site.logo}}" alt="{{@site.title}}">
+        {{else}}
+            <span class="brand-mark" aria-hidden="true">Q.</span>
+            <span>{{@site.title}}</span>
+        {{/if}}
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+        {{navigation}}
+        <a class="nav-search" href="/search/" aria-label="Tìm kiếm">Tìm kiếm <span aria-hidden="true">⌕</span></a>
+        <button class="button button-small button-dark" type="button" data-portal="signup">Đăng ký</button>
+    </nav>
+</header>

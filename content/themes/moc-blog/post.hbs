@@ -1,0 +1,32 @@
+{{!< default}}
+
+{{#post}}
+<article class="article wrap">
+    <header class="article-header">
+        {{#if primary_tag}}<a class="eyebrow tag-link" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
+        <h1>{{title}}</h1>
+        {{#if custom_excerpt}}<p class="article-excerpt">{{custom_excerpt}}</p>{{/if}}
+        <div class="article-byline">
+            <span>{{#foreach authors}}{{name}}{{#unless @last}}, {{/unless}}{{/foreach}}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="D MMM YYYY"}}</time>
+            {{#if reading_time}}<span aria-hidden="true">·</span><span>{{reading_time minute="1 phút đọc" minutes="% phút đọc"}}</span>{{/if}}
+        </div>
+    </header>
+    {{#if feature_image}}
+        <figure class="article-cover">
+            <img src="{{img_url feature_image}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+            {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+        </figure>
+    {{/if}}
+    <div class="article-content">{{content}}</div>
+    {{#if tags}}
+        <footer class="article-tags"><span>Chủ đề:</span> {{tags separator=" · "}}</footer>
+    {{/if}}
+    <div class="article-subscribe">
+        <h2>Đừng bỏ lỡ bài viết tiếp theo</h2>
+        <p>Đăng ký miễn phí để nhận những ghi chép mới từ {{@site.title}}.</p>
+        <button class="button button-dark" type="button" data-portal="signup">Đăng ký nhận tin <span aria-hidden="true">→</span></button>
+    </div>
+</article>
+{{/post}}

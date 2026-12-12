@@ -1,0 +1,40 @@
+{{!< default}}
+
+{{#contentFor "robots"}}<meta name="robots" content="noindex,follow">{{/contentFor}}
+
+{{#post}}
+<section class="search-page wrap">
+    <header class="search-heading">
+        <p class="eyebrow">THƯ VIỆN BÀI VIẾT</p>
+        <h1>{{title}}</h1>
+        <p>Tìm kiếm trong những câu chuyện và ghi chép của {{@site.title}}.</p>
+    </header>
+    <label class="search-box">
+        <span class="sr-only">Tìm bài viết</span>
+        <span aria-hidden="true" class="search-icon">⌕</span>
+        <input id="site-search" type="search" placeholder="Thử “công nghệ”, “sáng tạo”..." autocomplete="off">
+        <kbd>Ctrl / ⌘ K</kbd>
+    </label>
+    <p id="search-status" class="search-status" aria-live="polite">Nhập từ khóa để tìm bài viết.</p>
+    <div id="search-results" class="post-grid search-results" aria-live="polite"></div>
+    <div id="search-index" class="search-index" hidden>
+        {{#get "posts" limit="all" include="tags,authors"}}
+            {{#foreach posts}}
+                <article class="post-card" data-search-item data-search-text="{{title}} {{excerpt words="40"}} {{#foreach tags}}{{name}} {{/foreach}}">
+                    {{#if feature_image}}
+                        <a class="post-card-image" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{img_url feature_image}}" alt="" loading="lazy"></a>
+                    {{else}}
+                        <a class="post-card-image post-card-placeholder" href="{{url}}" tabindex="-1" aria-hidden="true"><span>Q</span></a>
+                    {{/if}}
+                    <div class="post-card-body">
+                        {{#if primary_tag}}<a class="eyebrow tag-link" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
+                        <h2><a href="{{url}}" data-search-title>{{title}}</a></h2>
+                        <p>{{excerpt words="22"}}</p>
+                        <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="D MMM YYYY"}}</time>
+                    </div>
+                </article>
+            {{/foreach}}
+        {{/get}}
+    </div>
+</section>
+{{/post}}

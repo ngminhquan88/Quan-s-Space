@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0">
+    <title>{{meta_title}}</title>
+    {{{block "robots"}}}
+    <link rel="stylesheet" href="{{asset "css/site.css"}}">
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+    {{> "header"}}
+    <main id="main-content">
+        {{{body}}}
+    </main>
+    {{> "footer"}}
+    <script src="{{asset "js/site.js"}}" defer></script>
+    {{ghost_foot}}
+</body>
+</html>

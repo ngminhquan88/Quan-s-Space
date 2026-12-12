@@ -1,0 +1,22 @@
+{
+  "name": "moc-blog",
+  "description": "Giao diện blog tiếng Việt tối giản, hiện đại cho Ghost.",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "MIT",
+  "keywords": ["ghost-theme"],
+  "author": {
+    "name": "Quan's Space",
+    "email": "maintainer@quans-space.test"
+  },
+  "config": {
+    "posts_per_page": 9,
+    "image_sizes": {
+      "feature_image": {
+        "width": 1600
+      }
+    }
+  }
+}

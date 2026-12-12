@@ -1,0 +1,14 @@
+{
+  "name": "moc-personal-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Blog cá nhân dùng Ghost CMS, MySQL và theme Handlebars tùy biến.",
+  "scripts": {
+    "test": "node --test",
+    "seed": "node --env-file=.env scripts/seed.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

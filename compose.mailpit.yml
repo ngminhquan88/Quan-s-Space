@@ -1,0 +1,15 @@
+services:
+  ghost:
+    environment:
+      mail__transport: SMTP
+      mail__from: noreply@quans-space.test
+      mail__options__host: mailpit
+      mail__options__port: 1025
+      mail__options__secure: 'false'
+    depends_on:
+      mailpit:
+        condition: service_started
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports:
+      - '127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025'

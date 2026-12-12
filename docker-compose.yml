@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${GHOST_DB_NAME:-ghost}
+      MYSQL_USER: ${GHOST_DB_USER:-ghost}
+      MYSQL_PASSWORD: ${GHOST_DB_PASSWORD:?Set GHOST_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - ghost_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  ghost:
+    image: ghost:6-alpine
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${GHOST_BIND_HOST:-127.0.0.1}:${GHOST_PORT:-2368}:2368"
+    environment:
+      url: ${GHOST_URL:-http://127.0.0.1:2368}
+      NODE_ENV: production
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ${GHOST_DB_USER:-ghost}
+      database__connection__password: ${GHOST_DB_PASSWORD:?Set GHOST_DB_PASSWORD in .env}
+      database__connection__database: ${GHOST_DB_NAME:-ghost}
+    volumes:
+      - ghost_content:/var/lib/ghost/content
+      - ./content/themes/moc-blog:/var/lib/ghost/content/themes/moc-blog:rw
+
+volumes:
+  ghost_db:
+  ghost_content:

@@ -100,7 +100,7 @@ docker compose restart ghost
 
 ## Mã nguồn
 
-Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Ngày 12/12/2026, commit nền `215e7d1` đã được xác minh trùng với `origin/main`. Các cập nhật tài liệu và cấu hình tiếp theo đang được thực hiện cục bộ; chỉ xác nhận đồng bộ sau khi chúng được kiểm tra và push.
+Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; lần kiểm tra ngày 12/12/2026 ghi nhận commit `d79cf89` trên `origin/main`, gồm cập nhật tài liệu Giai đoạn 1. Các thay đổi kiểm thử/restore mới hơn đang ở cục bộ và chưa được commit/push.
 
 ## Trạng thái ngày 12/12/2026
 
@@ -109,7 +109,7 @@ Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Qu
 - Mailpit xác nhận email đăng ký, email đăng nhập lại và đăng xuất thành viên. Newsletter thật cần Mailgun. Web Analytics cần Tinybird và Traffic Analytics.
 - About và Tìm kiếm có mô tả tiếng Việt. Sitemaps, robots.txt, canonical và metadata được kiểm tra. Trang Tìm kiếm áp dụng `noindex,follow`.
 - `npm.cmd test` đạt 3/3. Hai lần seed đều tạo 0, bỏ qua 3. GScan còn 3 cảnh báo và 0 lỗi.
-- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra. Còn cần xác minh thiết bị thật, restore đầy đủ, SMTP production, newsletter, Web Analytics với Tinybird, HTTPS và lập chỉ mục trên tên miền công khai.
+- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra; ngày 12/12 đã phục hồi thử database và nội dung trên staging độc lập, giữ nguyên volume production. Còn cần xác minh thiết bị thật, restore trên VPS, SMTP production, newsletter, Web Analytics với Tinybird, HTTPS và lập chỉ mục trên tên miền công khai.
 - Các file sửa lần này được liệt kê trong [nhật ký dự án](PROJECT_CONTEXT.md#nhật-ký-công-việc-và-các-file-đã-chỉnh-sửa).
 
 ## Tài liệu dự án

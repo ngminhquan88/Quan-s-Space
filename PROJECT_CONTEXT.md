@@ -53,11 +53,19 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 ## Quản lý mã nguồn
 
 - Repository GitHub: https://github.com/ngminhquan88/Quan-s-Space, nhánh `main`.
-- Commit `215e7d1` (Initial commit - Quan's Space) khớp với `origin/main` khi kiểm tra ngày 12/12/2026. Git đã khởi tạo và push thành công; quản lý mã nguồn được thiết lập.
-- Cây làm việc có thay đổi tài liệu chưa commit. Chưa thực hiện commit hoặc push các cập nhật đang làm.
+- Commit `215e7d1` là commit khởi tạo. Sau đó chủ dự án đã tạo/push `d79cf89` (`Update project`); xác minh `HEAD` và `origin/main` đều ở commit này.
+- Các thay đổi kiểm thử/restore trong cây làm việc chưa commit/push. Chưa thực hiện commit hoặc push các cập nhật đó.
 - Rà soát trước khi tiếp tục: `.env` tồn tại cục bộ và bị Git bỏ qua; `database/backup.sql` bị bỏ qua, không được track; `database/schema.sql` chỉ chứa định nghĩa cấu trúc, không có câu lệnh INSERT hay mẫu nhận diện secret. Ảnh minh chứng đã kiểm tra trực quan, gồm dữ liệu QA/placeholder; không thấy thông tin xác thực hay dữ liệu thành viên thật.
 - Tài liệu Ghost hiện hành xác nhận Web Analytics tự host cần Ghost 6+ theo Docker Preview và workspace Tinybird. Compose của dự án chưa có profile Analytics, dịch vụ Traffic Analytics/Tinybird hoặc định tuyến cần thiết; chỉ thêm token vào `.env` sẽ không bật tính năng.
-- Docker CLI có, nhưng Docker Desktop daemon hiện không chạy. Chưa thể dựng staging hoặc kiểm thử thu thập sự kiện. Chưa có workspace/token Tinybird; không có dữ liệu Analytics thực để chụp minh chứng. Trang giá Tinybird hiện công bố Free không cần thẻ (1.000 request/ngày, 10 GB), nhưng giá Developer trong cùng trang lệch nhau ($49/tháng và từ $25/tháng); không chọn gói trả phí.
+- Docker Desktop Engine 29.7.2 hiện hoạt động. Ghost và MySQL của dự án đang chạy; MySQL healthy. Mailpit đang dừng với exit 255; nguyên nhân chưa xác định và chưa chạy lại. Chưa có workspace/token Tinybird; không có dữ liệu Analytics thực để chụp minh chứng. Trang giá Tinybird hiện công bố Free không cần thẻ (1.000 request/ngày, 10 GB), nhưng giá Developer trong cùng trang lệch nhau ($49/tháng và từ $25/tháng); không chọn gói trả phí.
+
+## Kiểm thử backup và staging ngày 12/12/2026
+
+- `npm.cmd test`: 3/3 đạt. Trang chủ, `/search/`, `/about/`, `/robots.txt`, `/sitemap.xml` và `/ghost/` của Ghost hiện tại trả HTTP 200.
+- Tạo snapshot nhất quán bằng cách tạm dừng Ghost, dump MySQL 280.078 byte và archive nội dung 494.749 byte/44 mục. SHA-256 được tạo và xác minh. Ghost được khởi động lại; production vẫn trả HTTP 200.
+- Phục hồi vào project staging mới `quans-restore-20261212`, dùng volume `quans-restore-20261212_ghost_db` và `quans-restore-20261212_ghost_content`. Số lượng bài, user và member khớp nguồn; sáu endpoint trên cổng 2369 trả 200. Các container staging đã dừng, volume được giữ nguyên. Không xóa hay ghi đè volume production.
+- Backup cục bộ nằm trong `backups/restore-validation-20261212-184550/` và bị Git ignore; không đưa dump hoặc dữ liệu member lên GitHub.
+- Chưa xác minh restore trên VPS. Tinybird chưa sẵn sàng nên Web Analytics tiếp tục hoãn.
 
 ## Kiểm thử sau cập nhật nhận diện ngày 11/12/2026
 
@@ -72,6 +80,7 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 - Giao diện trên thiết bị thật và trình duyệt khác, logo tải lên, thao tác xuất bản và lên lịch từ trình biên tập.
 - Gửi đăng ký Portal, nhận email xác thực, đăng nhập thành viên và gửi newsletter bằng hộp thư thử nghiệm.
 - Thu thập dữ liệu Web Analytics sau khi cấu hình Tinybird. Compose hiện chưa cấu hình Tinybird.
+- Khôi phục dữ liệu trên VPS chưa được xác minh; lần diễn tập staging cục bộ ngày 12/12 đã đạt.
 - Lập chỉ mục SEO trên tên miền công khai. Nhập mô tả SEO cho About và Tìm kiếm trong Ghost Admin nếu cần thẻ mô tả riêng.
 
 ## Đợt hoàn thiện ngày 11/12/2026
@@ -105,7 +114,9 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 
 | 11/12/2026 | Đối chiếu lại yêu cầu bàn giao và chạy kiểm thử nhanh | `PROJECT_CONTEXT.md` | Ghost trả HTTP 200 cho 7 đường dẫn, `/search/` có `noindex,follow`. MySQL và Mailpit báo healthy, unit test đạt 3/3, seed hai lần tạo 0 và bỏ qua 3, thư mục minh chứng có 17 ảnh. Tại thời điểm đó workspace chưa có `.git`; Git được khởi tạo và đẩy lên GitHub ở lần cập nhật ngày 12/12. |
 | 12/12/2026 | Hoàn tất thiết lập GitHub và đồng bộ bối cảnh (Giai đoạn 1) | `README.md`, `PROJECT_CONTEXT.md` | Xác minh `origin/main` khớp `215e7d1`; kiểm tra SQL, `.env`, backup và ảnh minh chứng. Ghi nhận kết nối Git đã hoàn tất, nhưng các cập nhật tài liệu hiện tại vẫn chưa commit/push. |
-| 12/12/2026 | Đối chiếu khả năng Web Analytics (Giai đoạn 2, chờ điều kiện) | `docs/deployment.md`, `PROJECT_CONTEXT.md` | Tài liệu Ghost xác nhận Ghost 6+ cần bộ Docker Preview và Tinybird. Compose hiện tại chưa có dịch vụ/profile/định tuyến Analytics. Trang giá nêu gói Free không cần thẻ nhưng giá Developer thiếu nhất quán. Chưa có workspace/token và Docker daemon không chạy; chưa thu thập sự kiện hoặc tạo ảnh minh chứng. Không sửa chức năng hay dữ liệu. |
+| 12/12/2026 | Đối chiếu khả năng Web Analytics (Giai đoạn 2, chờ điều kiện) | `docs/deployment.md`, `PROJECT_CONTEXT.md` | Tài liệu Ghost xác nhận Ghost 6+ cần bộ Docker Preview và Tinybird. Compose hiện tại chưa có dịch vụ/profile/định tuyến Analytics. Trang giá nêu gói Free không cần thẻ nhưng giá Developer thiếu nhất quán. Chưa có workspace/token; Analytics được tạm hoãn, không tạo dữ liệu giả. |
+| 12/12/2026 | Xác nhận commit tài liệu Giai đoạn 1 đã lên GitHub | `PROJECT_CONTEXT.md`, `README.md`, `docs/deployment.md` | Xác minh commit do chủ dự án tạo `d79cf89` có trên cả `main` và `origin/main`; commit chứa cập nhật tài liệu Giai đoạn 1. |
+| 12/12/2026 | Kiểm tra Docker, backup và phục hồi staging (Giai đoạn 3, hoàn tất staging) | `README.md`, `PROJECT_CONTEXT.md`, `docs/backup-restore.md`, `docs/test-cases.md` | Engine 29.7.2 hoạt động; MySQL healthy; Ghost live trả 200. Unit test 3/3. Snapshot có checksum và restore vào project/volume mới thành công; row counts khớp và sáu endpoint staging trả 200. Không xóa volume; staging đã dừng nhưng volume được giữ lại. Mailpit đang dừng, nguyên nhân chưa xác định; restore VPS còn cần kiểm tra. |
 
 ## Cách cập nhật
 

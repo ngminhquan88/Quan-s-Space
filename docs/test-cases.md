@@ -49,3 +49,13 @@ Windows, Node.js 22.16.0, Ghost 6.82.0, MySQL 8.0.46, Chrome 158.0.8127.108 và 
 | QA-22 | GScan theme | PASS | Trước sửa có 3 lỗi. Sau sửa còn 0 lỗi và 3 cảnh báo về card assets mặc định, font tùy biến và `limit="all"` trong chỉ mục tìm kiếm |
 | QA-23 | Git status | BLOCKED | Workspace hiện không có `.git`. Đã kiểm tra cấu hình `.gitignore` |
 | QA-24 | Nạp lại cấu hình chạy cục bộ | PASS | Ghost chạy tại `127.0.0.1:2368`, Mailpit báo healthy ở loopback và MySQL báo healthy trong mạng Compose. Kiểm tra lại HTTP và chạy seed thành công trên URL cuối |
+
+## Kiểm thử tiếp nối ngày 12/12/2026
+
+| Mã | Ca kiểm thử | Trạng thái | Kết quả |
+| --- | --- | --- | --- |
+| QA-25 | Docker Engine và dịch vụ hiện tại | PASS một phần | Docker Engine 29.7.2 hoạt động. Ghost chạy tại `127.0.0.1:2368`, MySQL healthy. Mailpit đang dừng (exit 255); nguyên nhân chưa xác định, log gần nhất chỉ có dòng khởi động trước đó. Chưa khởi chạy lại Mailpit. |
+| QA-26 | Unit test và smoke test Ghost hiện tại | PASS | `npm.cmd test` đạt 3/3. `/`, `/search/`, `/about/`, `/robots.txt`, `/sitemap.xml` và `/ghost/` trên cổng 2368 đều trả HTTP 200. |
+| QA-27 | Backup và phục hồi dữ liệu trên staging độc lập | PASS | Tạo dump SQL và archive nội dung, kiểm tra SHA-256; phục hồi vào volume mới dưới project `quans-restore-20261212`. Số lượng bài, user và member khớp nguồn; sáu endpoint trên cổng 2369 trả HTTP 200. Dừng container staging sau khi kiểm thử nhưng giữ nguyên volume. Production không bị ghi đè và không có volume bị xóa. |
+| QA-28 | Web Analytics với Tinybird | BLOCKED | Chưa có workspace/token Tinybird và Compose chưa tích hợp các dịch vụ Analytics. Không phát sinh hoặc ghi nhận dữ liệu Analytics giả. |
+| QA-29 | Git đồng bộ sau tài liệu mới | PENDING | `main` và `origin/main` đang ở `d79cf89`; các cập nhật kiểm thử/restore mới nhất trong README, PROJECT_CONTEXT và tài liệu backup/restore/test còn cục bộ, chưa commit/push. |

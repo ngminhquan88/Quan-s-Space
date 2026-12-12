@@ -35,3 +35,13 @@ Sao lưu cấu hình, mã theme và cấu hình tuyến/redirect cùng bản ph�
    ```
 
 3. Kiểm tra quyền sở hữu ảnh, URL, theme, bài, trang, thành viên và sitemap. Ghi nhận thời gian và các sai khác trước khi dùng quy trình cho production. Khôi phục vào staging tránh ghi đè dữ liệu của hệ thống đang chạy.
+
+## Diễn tập staging ngày 12/12/2026
+
+- Tạm dừng Ghost trong lúc tạo snapshot để database và nội dung nhất quán; Ghost được khởi động lại ngay sau đó. MySQL dump và archive nội dung đều không rỗng, checksum SHA-256 hợp lệ; archive có 44 mục.
+- Khôi phục vào Compose project mới `quans-restore-20261212`, với volume `quans-restore-20261212_ghost_db` và `quans-restore-20261212_ghost_content`. Không dùng lại hoặc ghi vào volume của Quan's Space. Theme `moc-blog` được giữ từ bind mount của repository, không bung đè từ archive.
+- Số lượng bài, user và member trong staging khớp nguồn. Trang chủ, `/search/`, `/about/`, `/robots.txt`, `/sitemap.xml` và `/ghost/` trên `127.0.0.1:2369` đều trả HTTP 200.
+- Các container staging đã được dừng sau kiểm tra; volume staging được giữ lại để không xóa dữ liệu. Ghost production tiếp tục trả HTTP 200 trên cổng 2368. Không volume nào bị xóa.
+- Bản sao lưu nằm trong `backups/restore-validation-20261212-184550/`, thư mục bị `.gitignore` loại trừ. SQL có dữ liệu ứng dụng nên không đưa vào Git.
+
+Đây là kết quả restore staging cục bộ; chưa xác minh phục hồi trên VPS hoặc domain production.

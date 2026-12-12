@@ -100,13 +100,13 @@ docker compose restart ghost
 
 ## Mã nguồn
 
-Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; lần kiểm tra ngày 12/12/2026 ghi nhận commit `d79cf89` trên `origin/main`, gồm cập nhật tài liệu Giai đoạn 1. Các thay đổi kiểm thử/restore mới hơn đang ở cục bộ và chưa được commit/push.
+Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; tại thời điểm bắt đầu lượt kiểm tra ngày 12/12/2026, `main` và `origin/main` cùng ở `e47f60c`.
 
 ## Trạng thái ngày 12/12/2026
 
 - Chrome và Edge kiểm tra 4 trang ở 320, 390, 768, 1024 và 1440 px. Kiểm tra trình duyệt xác nhận font, menu, tìm kiếm và Portal. Logo tải lên và fallback đã được xác minh trên Ghost QA độc lập.
 - QA nội dung đã kiểm tra nháp, xuất bản, hủy xuất bản, tự xuất bản khi đến lịch, tag, tác giả, trang và ảnh. Dùng URL mặc định dạng IP để bộ lập lịch kết nối được trong container. Nếu `.env` cũ còn trỏ `localhost`, đổi `GHOST_URL` sang `http://127.0.0.1:2368` và nạp lại dịch vụ Ghost.
-- Mailpit xác nhận email đăng ký, email đăng nhập lại và đăng xuất thành viên. Newsletter thật cần Mailgun. Web Analytics cần Tinybird và Traffic Analytics.
+- Luồng đăng ký và xác thực email đã được kiểm tra với Mailpit trên staging độc lập. SMTP production và newsletter vẫn cần dịch vụ gửi thư phù hợp; Web Analytics cần Tinybird và Traffic Analytics.
 - About và Tìm kiếm có mô tả tiếng Việt. Sitemaps, robots.txt, canonical và metadata được kiểm tra. Trang Tìm kiếm áp dụng `noindex,follow`.
 - `npm.cmd test` đạt 3/3. Hai lần seed đều tạo 0, bỏ qua 3. GScan còn 3 cảnh báo và 0 lỗi.
 - Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra; ngày 12/12 đã phục hồi thử database và nội dung trên staging độc lập, giữ nguyên volume production. Còn cần xác minh thiết bị thật, restore trên VPS, SMTP production, newsletter, Web Analytics với Tinybird, HTTPS và lập chỉ mục trên tên miền công khai.

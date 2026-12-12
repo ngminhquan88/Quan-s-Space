@@ -27,7 +27,7 @@ Quan's Space dùng theme `moc-blog`, tên lấy từ Ghost, logo mặc định `
 | Biên tập và thành viên | Ghost Admin và Portal | Các luồng Ghost được giữ và kiểm thử bằng dữ liệu QA |
 | Khởi tạo và vận hành | Phụ thuộc cách cài đặt | Docker Compose, seed ba bài, tài liệu kiểm thử và quy trình sao lưu |
 
-Kết quả chi tiết và giới hạn phạm vi nằm trong [bảng Test Case](test-cases.md). Số liệu truy cập, tình trạng lập chỉ mục và tình trạng gửi newsletter cần kiểm tra ở môi trường tích hợp thực tế.
+Kết quả chi tiết và giới hạn phạm vi nằm trong [bảng Test Case](test-cases.md). Ngày 12/12/2026, luồng email xác thực được kiểm tra bằng Mailpit trên staging độc lập; điều này không thay thế kiểm thử SMTP production. Số liệu truy cập, tình trạng lập chỉ mục và tình trạng gửi newsletter vẫn cần kiểm tra ở môi trường tích hợp thực tế.
 
 ## 5. Kết luận
 

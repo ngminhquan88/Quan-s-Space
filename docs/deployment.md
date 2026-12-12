@@ -28,7 +28,7 @@ Trước khi tích hợp vào Compose hiện tại:
 4. Lưu `TINYBIRD_API_URL`, `TINYBIRD_WORKSPACE_ID`, `TINYBIRD_ADMIN_TOKEN` và `TINYBIRD_TRACKER_TOKEN` chỉ trong `.env` bị Git bỏ qua. `TINYBIRD_SYNC_AUTH` chỉ cần nếu bật Automation Analytics; không đưa token vào Git hay ảnh minh chứng.
 5. Sau khi cấu hình được kiểm thử, mở site để phát sinh sự kiện thật và xác nhận sự kiện cùng báo cáo trong Ghost Admin. Chỉ chụp ảnh minh chứng từ dữ liệu thực.
 
-Ngày 12/12/2026, tài liệu chính thức xác nhận hỗ trợ Ghost 6+ theo Docker Preview, nhưng chưa xác nhận tích hợp của dự án. Gói Free có thể dùng để bắt đầu nếu hạn mức đáp ứng; chưa tạo workspace hoặc cung cấp token. Docker daemon hiện không chạy nên chưa thể dựng staging hoặc kiểm thử thu thập sự kiện. Cần hoàn tất cấu hình bổ sung và có thông tin Tinybird trước khi báo Analytics hoạt động.
+Ngày 12/12/2026, tài liệu chính thức xác nhận hỗ trợ Ghost 6+ theo Docker Preview, nhưng chưa xác nhận tích hợp của dự án. Docker Engine hiện hoạt động và restore staging cục bộ đã được kiểm tra; chưa tạo workspace hoặc cung cấp token Tinybird. Cần workspace, token và cấu hình Analytics bổ sung trước khi kiểm thử thu thập sự kiện; hiện chưa có dữ liệu Analytics thực.
 
 ## Google Search Console
 

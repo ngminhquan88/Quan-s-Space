@@ -54,8 +54,10 @@ Windows, Node.js 22.16.0, Ghost 6.82.0, MySQL 8.0.46, Chrome 158.0.8127.108 và 
 
 | Mã | Ca kiểm thử | Trạng thái | Kết quả |
 | --- | --- | --- | --- |
-| QA-25 | Docker Engine và dịch vụ hiện tại | PASS một phần | Docker Engine 29.7.2 hoạt động. Ghost chạy tại `127.0.0.1:2368`, MySQL healthy. Mailpit đang dừng (exit 255); nguyên nhân chưa xác định, log gần nhất chỉ có dòng khởi động trước đó. Chưa khởi chạy lại Mailpit. |
+| QA-25 | Docker Engine và dịch vụ hiện tại | PASS | Docker Engine 29.7.2 hoạt động. Ghost, MySQL và Mailpit đang chạy; MySQL và Mailpit healthy. Mailpit từng thoát mã 255; nguyên nhân không xác định được từ log/event còn lưu. Override hiện đặt `restart: unless-stopped`. |
 | QA-26 | Unit test và smoke test Ghost hiện tại | PASS | `npm.cmd test` đạt 3/3. `/`, `/search/`, `/about/`, `/robots.txt`, `/sitemap.xml` và `/ghost/` trên cổng 2368 đều trả HTTP 200. |
-| QA-27 | Backup và phục hồi dữ liệu trên staging độc lập | PASS | Tạo dump SQL và archive nội dung, kiểm tra SHA-256; phục hồi vào volume mới dưới project `quans-restore-20261212`. Số lượng bài, user và member khớp nguồn; sáu endpoint trên cổng 2369 trả HTTP 200. Dừng container staging sau khi kiểm thử nhưng giữ nguyên volume. Production không bị ghi đè và không có volume bị xóa. |
+| QA-27 | Backup và phục hồi dữ liệu trên staging độc lập | PASS | Tạo dump SQL và archive nội dung, kiểm tra SHA-256; phục hồi vào volume mới dưới project `quans-restore-20261212`. Số lượng bài, user và member khớp nguồn trước ca email; sáu endpoint trên cổng 2369 trả HTTP 200. Khởi động lại MySQL staging xác nhận dữ liệu vẫn đọc được. Production không bị ghi đè và không có volume bị xóa. |
 | QA-28 | Web Analytics với Tinybird | BLOCKED | Chưa có workspace/token Tinybird và Compose chưa tích hợp các dịch vụ Analytics. Không phát sinh hoặc ghi nhận dữ liệu Analytics giả. |
-| QA-29 | Git đồng bộ sau tài liệu mới | PENDING | `main` và `origin/main` đang ở `d79cf89`; các cập nhật kiểm thử/restore mới nhất trong README, PROJECT_CONTEXT và tài liệu backup/restore/test còn cục bộ, chưa commit/push. |
+| QA-29 | Git đồng bộ sau tài liệu mới | PENDING | Đầu lượt `main` và `origin/main` ở `e47f60c`; các cập nhật trong lượt hiện tại chưa commit/push. |
+| QA-30 | Gửi email xác thực qua Portal/Mailpit | PASS | Đăng ký member QA trong Ghost staging bằng địa chỉ `.test`; Mailpit nhận email xác thực. Mở link từ thư trả HTTP 200, member staging có trạng thái `free`. Không gửi email ra ngoài và không thêm member vào production. |
+| QA-31 | Khởi động lại và dừng staging an toàn | PASS | MySQL staging khởi động lại healthy và giữ member QA. Dừng lại với timeout 60 giây cho exit 0; hai volume staging được giữ nguyên. |

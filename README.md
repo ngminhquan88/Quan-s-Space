@@ -98,14 +98,18 @@ Theme nằm ở `content/themes/moc-blog/` và được mount vào container. N�
 docker compose restart ghost
 ```
 
-## Trạng thái ngày 11/12/2026
+## Mã nguồn
+
+Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Ngày 12/12/2026, commit nền `215e7d1` đã được xác minh trùng với `origin/main`. Các cập nhật tài liệu và cấu hình tiếp theo đang được thực hiện cục bộ; chỉ xác nhận đồng bộ sau khi chúng được kiểm tra và push.
+
+## Trạng thái ngày 12/12/2026
 
 - Chrome và Edge kiểm tra 4 trang ở 320, 390, 768, 1024 và 1440 px. Kiểm tra trình duyệt xác nhận font, menu, tìm kiếm và Portal. Logo tải lên và fallback đã được xác minh trên Ghost QA độc lập.
 - QA nội dung đã kiểm tra nháp, xuất bản, hủy xuất bản, tự xuất bản khi đến lịch, tag, tác giả, trang và ảnh. Dùng URL mặc định dạng IP để bộ lập lịch kết nối được trong container. Nếu `.env` cũ còn trỏ `localhost`, đổi `GHOST_URL` sang `http://127.0.0.1:2368` và nạp lại dịch vụ Ghost.
 - Mailpit xác nhận email đăng ký, email đăng nhập lại và đăng xuất thành viên. Newsletter thật cần Mailgun. Web Analytics cần Tinybird và Traffic Analytics.
 - About và Tìm kiếm có mô tả tiếng Việt. Sitemaps, robots.txt, canonical và metadata được kiểm tra. Trang Tìm kiếm áp dụng `noindex,follow`.
 - `npm.cmd test` đạt 3/3. Hai lần seed đều tạo 0, bỏ qua 3. GScan còn 3 cảnh báo và 0 lỗi.
-- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra. Còn cần xác minh thiết bị thật, restore đầy đủ, SMTP production, newsletter, Analytics, HTTPS và lập chỉ mục trên tên miền công khai.
+- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra. Còn cần xác minh thiết bị thật, restore đầy đủ, SMTP production, newsletter, Web Analytics với Tinybird, HTTPS và lập chỉ mục trên tên miền công khai.
 - Các file sửa lần này được liệt kê trong [nhật ký dự án](PROJECT_CONTEXT.md#nhật-ký-công-việc-và-các-file-đã-chỉnh-sửa).
 
 ## Tài liệu dự án

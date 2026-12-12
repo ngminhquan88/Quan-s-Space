@@ -1,6 +1,6 @@
 # Bối cảnh dự án Quan's Space
 
-Cập nhật lần cuối ngày 11/12/2026.
+Cập nhật lần cuối ngày 12/12/2026.
 
 ## Tổng quan
 
@@ -50,6 +50,15 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 - CSS đang phục vụ ưu tiên Times New Roman cho nhóm serif. Trên Windows, Georgia thường thiếu 92 trong 104 ký tự tiếng Việt được kiểm tra. Times New Roman thường, đậm, nghiêng và đậm nghiêng đều có đủ 104 ký tự. Kiểm tra cũng xác nhận Segoe UI thường, đậm và Arial thường có đủ các ký tự này.
 - `npm.cmd test` ngày 11/12/2026 đạt 3/3 trên Node.js 22.16.0.
 
+## Quản lý mã nguồn
+
+- Repository GitHub: https://github.com/ngminhquan88/Quan-s-Space, nhánh `main`.
+- Commit `215e7d1` (Initial commit - Quan's Space) khớp với `origin/main` khi kiểm tra ngày 12/12/2026. Git đã khởi tạo và push thành công; quản lý mã nguồn được thiết lập.
+- Cây làm việc có thay đổi tài liệu chưa commit. Chưa thực hiện commit hoặc push các cập nhật đang làm.
+- Rà soát trước khi tiếp tục: `.env` tồn tại cục bộ và bị Git bỏ qua; `database/backup.sql` bị bỏ qua, không được track; `database/schema.sql` chỉ chứa định nghĩa cấu trúc, không có câu lệnh INSERT hay mẫu nhận diện secret. Ảnh minh chứng đã kiểm tra trực quan, gồm dữ liệu QA/placeholder; không thấy thông tin xác thực hay dữ liệu thành viên thật.
+- Tài liệu Ghost hiện hành xác nhận Web Analytics tự host cần Ghost 6+ theo Docker Preview và workspace Tinybird. Compose của dự án chưa có profile Analytics, dịch vụ Traffic Analytics/Tinybird hoặc định tuyến cần thiết; chỉ thêm token vào `.env` sẽ không bật tính năng.
+- Docker CLI có, nhưng Docker Desktop daemon hiện không chạy. Chưa thể dựng staging hoặc kiểm thử thu thập sự kiện. Chưa có workspace/token Tinybird; không có dữ liệu Analytics thực để chụp minh chứng. Trang giá Tinybird hiện công bố Free không cần thẻ (1.000 request/ngày, 10 GB), nhưng giá Developer trong cùng trang lệch nhau ($49/tháng và từ $25/tháng); không chọn gói trả phí.
+
 ## Kiểm thử sau cập nhật nhận diện ngày 11/12/2026
 
 - Khởi động Docker Desktop và dùng các container, volume hiện có. Chrome headless kiểm tra trang chủ, Tìm kiếm, About và bài mẫu công nghệ ở 320, 390, 768 và 1440 px. Cả 16 tổ hợp có menu, hai dấu `Q.` và không tràn ngang. Đã xem ảnh trang chủ ở 320 và 1440 px, xác nhận Chrome thực sự dùng Times New Roman cho tiêu đề và Segoe UI cho đoạn giới thiệu. Các đích liên kết nội bộ được kiểm tra trả 200.
@@ -94,7 +103,9 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 | 11/12/2026 | Giai đoạn 8. Ảnh minh chứng | `docs/screenshots/README.md`, ảnh PNG được liệt kê trong file | Chụp blog, Ghost nguyên bản, Ghost Admin QA, Portal và kết quả lệnh. Không có ảnh đo lượt xem thật do thiếu Analytics. |
 | 11/12/2026 | Giai đoạn 9. Tài liệu và báo cáo | `README.md`, `PROJECT_CONTEXT.md`, `docs/architecture.md`, `docs/use-cases.md`, `docs/test-cases.md`, `docs/ghost-comparison.md`, `docs/user-guide.md`, `docs/deployment.md`, `docs/security.md`, `docs/backup-restore.md`, `docs/demo-script.md`, `docs/final-checklist.md`, `docs/report-content.md` | Bổ sung sơ đồ Mermaid, hướng dẫn vận hành, kịch bản demo và nội dung báo cáo môn Mã nguồn mở. |
 
-| 11/12/2026 | Đối chiếu lại yêu cầu bàn giao và chạy kiểm thử nhanh | `PROJECT_CONTEXT.md` | Ghost trả HTTP 200 cho 7 đường dẫn, `/search/` có `noindex,follow`. MySQL và Mailpit báo healthy, unit test đạt 3/3, seed hai lần tạo 0 và bỏ qua 3, thư mục minh chứng có 17 ảnh. Workspace vẫn thiếu `.git`. |
+| 11/12/2026 | Đối chiếu lại yêu cầu bàn giao và chạy kiểm thử nhanh | `PROJECT_CONTEXT.md` | Ghost trả HTTP 200 cho 7 đường dẫn, `/search/` có `noindex,follow`. MySQL và Mailpit báo healthy, unit test đạt 3/3, seed hai lần tạo 0 và bỏ qua 3, thư mục minh chứng có 17 ảnh. Tại thời điểm đó workspace chưa có `.git`; Git được khởi tạo và đẩy lên GitHub ở lần cập nhật ngày 12/12. |
+| 12/12/2026 | Hoàn tất thiết lập GitHub và đồng bộ bối cảnh (Giai đoạn 1) | `README.md`, `PROJECT_CONTEXT.md` | Xác minh `origin/main` khớp `215e7d1`; kiểm tra SQL, `.env`, backup và ảnh minh chứng. Ghi nhận kết nối Git đã hoàn tất, nhưng các cập nhật tài liệu hiện tại vẫn chưa commit/push. |
+| 12/12/2026 | Đối chiếu khả năng Web Analytics (Giai đoạn 2, chờ điều kiện) | `docs/deployment.md`, `PROJECT_CONTEXT.md` | Tài liệu Ghost xác nhận Ghost 6+ cần bộ Docker Preview và Tinybird. Compose hiện tại chưa có dịch vụ/profile/định tuyến Analytics. Trang giá nêu gói Free không cần thẻ nhưng giá Developer thiếu nhất quán. Chưa có workspace/token và Docker daemon không chạy; chưa thu thập sự kiện hoặc tạo ảnh minh chứng. Không sửa chức năng hay dữ liệu. |
 
 ## Cách cập nhật
 

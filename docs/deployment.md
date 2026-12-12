@@ -18,14 +18,17 @@ Kiểm tra HTTPS, chuyển hướng HTTP, `/ghost/`, canonical, sitemap và đư
 
 ## Web Analytics
 
-Ghost 6 tự lưu trữ dùng Ghost Admin để xem báo cáo, dịch vụ Traffic Analytics để thu sự kiện, và Tinybird để lưu trữ/truy vấn. Các biến Tinybird trong `.env.example` là mẫu để chuyển sang cấu hình `ghost-docker` chính thức. Compose cơ bản chưa dùng các biến này. [Ghost Docker và Tinybird](https://docs.ghost.org/install/docker#enabling-web-analytics)
+Ghost 6+ hỗ trợ Web Analytics tự host với Tinybird thông qua bộ cài Docker Preview chính thức (`ghost-docker`) và một workspace Tinybird đang hoạt động. Cấu hình của dự án hiện dùng `docker-compose.yml` tối giản, **không** có profile `analytics`, Traffic Analytics, các tác vụ Tinybird hoặc định tuyến reverse proxy tương ứng. Vì vậy, các biến mẫu trong `.env.example` chưa thể bật Analytics bằng cách thêm token hoặc đặt `COMPOSE_PROFILES=analytics`. [Hướng dẫn Docker và Tinybird của Ghost](https://docs.ghost.org/install/docker#enabling-web-analytics) · [Tích hợp Tinybird](https://ghost.org/integrations/tinybird/)
 
-1. Chuẩn bị bản sao staging, đối chiếu phiên bản Ghost và sao lưu trước khi chuyển cấu hình. Dùng hướng dẫn Docker chính thức để chuẩn bị Traffic Analytics, reverse proxy và các tác vụ Tinybird trong staging.
-2. Tạo workspace Tinybird. Chạy `tinybird-login`, `tinybird-sync`, `tinybird-deploy` và `tinybird-login get-tokens` theo hướng dẫn. Các tác vụ này đồng bộ schema rồi tạo các datasource, pipe và endpoint.
-3. Nhập `TINYBIRD_API_URL`, `TINYBIRD_WORKSPACE_ID`, `TINYBIRD_ADMIN_TOKEN` và `TINYBIRD_TRACKER_TOKEN` vào `.env` riêng của cấu hình đó. Bật profile `analytics`. Giữ secret đồng bộ riêng nếu bật Automation Analytics.
-4. Mở trang chủ ở cửa sổ riêng tư, kiểm tra request thu sự kiện rồi đối chiếu lượt xem trong Ghost Admin. Chỉ áp dụng cấu hình sau khi bản staging hoạt động.
+Trước khi tích hợp vào Compose hiện tại:
 
-Workspace và các token Tinybird chưa được cung cấp. Việc thu thập và hiển thị lượt xem vẫn chờ xác minh.
+1. Tạo hoặc xác nhận workspace Tinybird. Trang giá chính thức hiện nêu gói Free không cần thẻ thanh toán, gồm 1.000 request/ngày và 10 GB lưu trữ. Trang này đồng thời hiển thị mức giá Developer không nhất quán (`$49/month` ở phần đầu và `Starting at $25/month` ở bảng); kiểm tra lại giá/điều khoản trước khi cân nhắc gói trả phí. Không tự đăng ký dịch vụ trả phí. [Tinybird pricing](https://www.tinybird.co/pricing)
+2. Xây dựng cấu hình bổ sung tương thích với Compose hiện tại dựa trên bộ dịch vụ chính thức: Traffic Analytics, đồng bộ/deploy Tinybird và định tuyến endpoint. Không thay thế Compose hiện tại hoặc tạo database mới để tránh ảnh hưởng dữ liệu.
+3. Chạy thử trên cấu hình staging độc lập, kiểm tra phiên bản Ghost và sao lưu/khôi phục trước khi áp dụng lên dữ liệu hiện có.
+4. Lưu `TINYBIRD_API_URL`, `TINYBIRD_WORKSPACE_ID`, `TINYBIRD_ADMIN_TOKEN` và `TINYBIRD_TRACKER_TOKEN` chỉ trong `.env` bị Git bỏ qua. `TINYBIRD_SYNC_AUTH` chỉ cần nếu bật Automation Analytics; không đưa token vào Git hay ảnh minh chứng.
+5. Sau khi cấu hình được kiểm thử, mở site để phát sinh sự kiện thật và xác nhận sự kiện cùng báo cáo trong Ghost Admin. Chỉ chụp ảnh minh chứng từ dữ liệu thực.
+
+Ngày 12/12/2026, tài liệu chính thức xác nhận hỗ trợ Ghost 6+ theo Docker Preview, nhưng chưa xác nhận tích hợp của dự án. Gói Free có thể dùng để bắt đầu nếu hạn mức đáp ứng; chưa tạo workspace hoặc cung cấp token. Docker daemon hiện không chạy nên chưa thể dựng staging hoặc kiểm thử thu thập sự kiện. Cần hoàn tất cấu hình bổ sung và có thông tin Tinybird trước khi báo Analytics hoạt động.
 
 ## Google Search Console
 

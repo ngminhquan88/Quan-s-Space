@@ -1,8 +1,8 @@
 # Quan's Space — blog cá nhân với Ghost CMS
 
-Cập nhật lần cuối ngày 11/12/2026.
+Cập nhật lần cuối ngày 13/12/2026.
 
-Blog tiếng Việt dùng Ghost CMS, MySQL 8, Docker Compose và theme Handlebars riêng. Ghost cung cấp trang quản trị, bài viết/trang, thành viên, SEO và số liệu phân tích; theme cung cấp giao diện đáp ứng cho điện thoại, tìm kiếm bài viết và các nút đăng ký thành viên.
+Blog tiếng Việt dùng Ghost CMS, MySQL 8, Docker Compose và theme Handlebars riêng. Ghost cung cấp trang quản trị, bài viết/trang, thành viên và SEO; theme cung cấp giao diện đáp ứng cho điện thoại, tìm kiếm bài viết và các nút đăng ký thành viên. Web Analytics chưa được xác minh bằng lượt truy cập thật và chưa tích hợp vào blog chính.
 
 ## Yêu cầu
 
@@ -53,10 +53,10 @@ Importer tạo ba bài viết mẫu đã xuất bản. Những slug đã có s�
 ## Sử dụng Ghost Admin
 
 - **Bài viết và trang:** tạo, soạn thảo, lên lịch và xuất bản tại `/ghost/`.
-- **Tìm kiếm:** trang `/search/` lọc tiêu đề, đoạn trích và tag của các bài viết đã xuất bản. Hỗ trợ từ khóa tiếng Việt có dấu hoặc không dấu, `Ctrl+K` / `⌘K` và phím `Escape`.
+- **Tìm kiếm:** trang `/search/` lọc tiêu đề, đoạn trích và tag trong tối đa 100 bài đã xuất bản mới nhất. Hỗ trợ từ khóa tiếng Việt có dấu hoặc không dấu, `Ctrl+K` / `⌘K` và phím `Escape`.
 - **Thành viên:** đăng ký và quản lý thành viên qua Ghost Portal và mục **Members**.
 - **SEO:** điền metadata và ảnh chia sẻ trong trình soạn thảo; Ghost tự xuất canonical, Open Graph và metadata SEO vào `{{ghost_head}}`.
-- **Phân tích:** Web Analytics của Ghost tự lưu trữ cần cấu hình Tinybird. Compose hiện chỉ chạy Ghost và MySQL. [Tích hợp Tinybird](https://ghost.org/integrations/tinybird/)
+- **Phân tích:** Members/Growth mặc định của Ghost không phải thống kê lượt xem. Blog chính chưa có Web Analytics. Staging riêng đã xác minh metadata datasource/pipe/endpoint và tên token bằng thao tác chỉ đọc; Billing UI được chủ dự án xác nhận Free nhưng CLI vẫn báo `Enterprise`. Chưa khởi động staging hoặc kiểm thử event/metric thật; xem [trạng thái và blocker](docs/deployment.md#trạng-thái-analytics-staging). [Tích hợp Tinybird](https://ghost.org/integrations/tinybird/)
 - **Điều hướng:** cấu hình menu trong **Settings → Navigation**.
 
 ## Kiểm thử và vận hành
@@ -73,7 +73,49 @@ Chạy với SMTP cục bộ để thử email thành viên. Mailpit mở tại 
 docker compose -f docker-compose.yml -f compose.mailpit.yml up -d
 ```
 
+Ghost chỉ nhận cấu hình SMTP Mailpit khi Compose được chạy với **cả hai** file trên. Nếu Ghost đã được khởi động chỉ bằng `docker-compose.yml`, các biến mail sẽ không có trong container. Chạy từ đúng thư mục triển khai và giữ nguyên tên Compose project (`-p`, nếu đã dùng) để dùng lại đúng các volume hiện có. Để áp dụng lại override mà không đụng tới dữ liệu, dùng:
+
+```powershell
+docker compose -f docker-compose.yml -f compose.mailpit.yml up -d --force-recreate ghost
+```
+
+Mailpit nhận SMTP trong mạng nội bộ tại `mailpit:1025`; kết nối không dùng TLS và không cần thông tin xác thực. Lệnh trên giữ nguyên các volume. Kiểm tra cấu hình đã hợp nhất bằng `docker compose -f docker-compose.yml -f compose.mailpit.yml config --quiet`, sau đó kiểm tra `docker compose ps` và log Ghost. Không chạy `docker compose down -v`.
+
 Quay lại cấu hình mặc định bằng `docker compose up -d ghost`. Nếu muốn tắt Mailpit, chạy `docker compose -f docker-compose.yml -f compose.mailpit.yml stop mailpit`.
+
+### Truy cập qua Wi-Fi LAN
+
+`compose.lan.yml` chỉ dành cho máy chủ có IPv4 Wi-Fi `192.168.1.231`. Nó thay thế port binding loopback của Ghost bằng `192.168.1.231:2368:2368` và đặt Ghost URL thành `http://192.168.1.231:2368`. Override `!override` cần Docker Compose v2.24.4 trở lên.
+
+Giữ đúng project hiện tại `blogcnhn` để dùng lại volume hiện có; lệnh dưới đây chỉ cấu hình các dịch vụ của project này, không chạy hoặc sửa Analytics staging:
+
+```powershell
+docker compose -p blogcnhn -f docker-compose.yml -f compose.mailpit.yml -f compose.lan.yml config --quiet
+docker compose -p blogcnhn -f docker-compose.yml -f compose.mailpit.yml -f compose.lan.yml up -d
+docker compose -p blogcnhn -f docker-compose.yml -f compose.mailpit.yml -f compose.lan.yml ps
+```
+
+Sau khi hợp nhất phải chỉ có một binding Ghost trên `192.168.1.231:2368`; MySQL không publish port và UI Mailpit vẫn chỉ bind `127.0.0.1:8025`. Volume database và content giữ nguyên. Mở `http://192.168.1.231:2368/` từ thiết bị cùng mạng Wi-Fi.
+
+Windows Firewall đang bật. Lúc kiểm tra ban đầu, profile Wi-Fi là **Public**; sau khi chủ dự án xác nhận điện thoại truy cập được, kiểm tra lại thấy profile là **Private**. Không mở cổng trên profile Public. Vì truy cập điện thoại đã thành công, không cần thêm Firewall rule lúc này. Nếu sau này kết nối bị chặn, chỉ khi đây là Wi-Fi nhà riêng đáng tin cậy, hãy tự chuyển profile sang Private (Settings → Network & internet → Wi-Fi → thuộc tính mạng → Network profile type → Private), hoặc mở PowerShell Administrator và chạy:
+
+```powershell
+Set-NetConnectionProfile -InterfaceAlias 'Wi-Fi' -NetworkCategory Private
+```
+
+Sau khi xác nhận profile là Private, nếu cần mở cổng, lệnh Administrator sau chỉ cho phép TCP 2368 trên địa chỉ máy chủ này, từ subnet `192.168.1.0/24`, và chỉ trong profile Private:
+
+```powershell
+New-NetFirewallRule -DisplayName "Quan's Space Ghost LAN TCP 2368" -Direction Inbound -Action Allow -Protocol TCP -LocalAddress 192.168.1.231 -LocalPort 2368 -RemoteAddress 192.168.1.0/24 -Profile Private
+```
+
+Không tắt Firewall hoặc mở MySQL/Mailpit ra LAN. Nếu giữ profile Public, rule Private sẽ không áp dụng và điện thoại có thể không kết nối được.
+
+Quay về localhost mà vẫn giữ SMTP Mailpit và cùng volume:
+
+```powershell
+docker compose -p blogcnhn -f docker-compose.yml -f compose.mailpit.yml up -d
+```
 
 Kiểm tra container và log:
 
@@ -100,7 +142,7 @@ docker compose restart ghost
 
 ## Mã nguồn
 
-Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; lượt cập nhật Mailpit/kiểm thử ngày 12/12/2026 đã được đẩy lên trong commit `91855df`.
+Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; tại thời điểm đối chiếu đầu lượt rà soát ngày 12/12/2026, `main` và `origin/main` cùng ở `ac42863`.
 
 ## Trạng thái ngày 12/12/2026
 
@@ -108,8 +150,9 @@ Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Qu
 - QA nội dung đã kiểm tra nháp, xuất bản, hủy xuất bản, tự xuất bản khi đến lịch, tag, tác giả, trang và ảnh. Dùng URL mặc định dạng IP để bộ lập lịch kết nối được trong container. Nếu `.env` cũ còn trỏ `localhost`, đổi `GHOST_URL` sang `http://127.0.0.1:2368` và nạp lại dịch vụ Ghost.
 - Luồng đăng ký và xác thực email đã được kiểm tra với Mailpit trên staging độc lập. SMTP production và newsletter vẫn cần dịch vụ gửi thư phù hợp; Web Analytics cần Tinybird và Traffic Analytics.
 - About và Tìm kiếm có mô tả tiếng Việt. Sitemaps, robots.txt, canonical và metadata được kiểm tra. Trang Tìm kiếm áp dụng `noindex,follow`.
-- `npm.cmd test` đạt 3/3. Hai lần seed đều tạo 0, bỏ qua 3. GScan còn 3 cảnh báo và 0 lỗi.
-- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra; ngày 12/12 đã phục hồi thử database và nội dung trên staging độc lập, giữ nguyên volume production. Còn cần xác minh thiết bị thật, restore trên VPS, SMTP production, newsletter, Web Analytics với Tinybird, HTTPS và lập chỉ mục trên tên miền công khai.
+- `npm.cmd test` đạt 3/3. Hai lần seed đều tạo 0, bỏ qua 3. GScan sau rà soát báo 0 lỗi và 2 cảnh báo không chặn.
+- Cài đặt thử từ clone GitHub độc lập thành công với Compose project, cổng 2370/8027 và volume riêng; Ghost, Admin, Mailpit trả HTTP 200 và unit test đạt 3/3.
+- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra; ngày 12/12 đã phục hồi thử database và nội dung trên staging độc lập, giữ nguyên volume blog chính. Chủ dự án xác nhận điện thoại thật truy cập qua Wi-Fi ngày 13/12. Restore VPS, SMTP production, newsletter, Web Analytics runtime, HTTPS và lập chỉ mục công khai không thuộc phạm vi demo cục bộ HUMG.
 - Các file sửa lần này được liệt kê trong [nhật ký dự án](PROJECT_CONTEXT.md#nhật-ký-công-việc-và-các-file-đã-chỉnh-sửa).
 
 ## Tài liệu dự án

@@ -18,7 +18,7 @@
     <p id="search-status" class="search-status" aria-live="polite">Nhập từ khóa để tìm bài viết.</p>
     <div id="search-results" class="post-grid search-results" aria-live="polite"></div>
     <div id="search-index" class="search-index" hidden>
-        {{#get "posts" limit="all" include="tags,authors"}}
+        {{#get "posts" limit="100" include="tags,authors"}}
             {{#foreach posts}}
                 <article class="post-card" data-search-item data-search-text="{{title}} {{excerpt words="40"}} {{#foreach tags}}{{name}} {{/foreach}}">
                     {{#if feature_image}}

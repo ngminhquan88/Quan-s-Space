@@ -9,7 +9,7 @@
 | Biên tập | Ghost Admin quản lý nháp, bài, trang và lịch xuất bản | Dùng cùng Ghost Admin. Có ba bài mẫu nhập qua script Node.js |
 | Thành viên | Ghost quản lý thành viên và Portal | Các lời mời đăng ký ở header, trang chủ và cuối bài gọi Portal |
 | SEO | Ghost sinh metadata, canonical và sitemap | Dùng metadata và sitemap của Ghost, tiêu đề trang do `meta_title` cung cấp |
-| Web Analytics | Ghost tự lưu trữ cần tích hợp Tinybird cho đo lưu lượng gốc | Compose hiện chưa cấu hình Tinybird |
+| Web Analytics | Ghost tự lưu trữ cần tích hợp Tinybird cho đo lưu lượng gốc | Blog chính chưa cấu hình; staging riêng có resource metadata nhưng chưa chạy kiểm thử event/metric thật |
 | Vận hành | Ghost có bản lưu trữ được quản lý và bản tự lưu trữ | Docker Compose cục bộ với Ghost 6, MySQL 8.0 và hai volume dữ liệu |
 
 Tham khảo [Ghost 6](https://ghost.org/6/), [SEO trong Ghost](https://ghost.org/help/seo/) và [Tinybird](https://ghost.org/integrations/tinybird/).

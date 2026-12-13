@@ -1,0 +1,6 @@
+services:
+  ghost:
+    ports: !override
+      - "192.168.1.231:2368:2368"
+    environment:
+      url: http://192.168.1.231:2368

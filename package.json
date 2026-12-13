@@ -9,6 +9,6 @@
     "seed": "node --env-file=.env scripts/seed.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.6"
   }
 }

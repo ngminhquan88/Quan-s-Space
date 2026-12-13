@@ -6,6 +6,7 @@ services:
       mail__options__host: mailpit
       mail__options__port: 1025
       mail__options__secure: 'false'
+      mail__options__requireTLS: 'false'
     depends_on:
       mailpit:
         condition: service_started

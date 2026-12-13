@@ -1,12 +1,40 @@
-# Checklist bàn giao
+# Checklist bàn giao bài tập lớn HUMG
 
-- [x] Ghi kết quả thực tế và các phần còn chờ trong [bảng kiểm thử](test-cases.md).
-- [x] Giữ ba slug bài mẫu. Bài và trang QA trên hệ thống chính đã về trạng thái nháp sau các ca xuất bản.
-- [x] Chụp [ảnh minh chứng](screenshots/README.md) từ blog chính và Ghost đối chiếu dùng dữ liệu QA.
-- [x] Kiểm tra Docker Engine, Ghost/MySQL và Mailpit; xác minh luồng xác thực email qua Mailpit trên staging độc lập.
-- [x] Tạo backup có checksum và diễn tập restore DB/nội dung trên staging độc lập, không xóa hoặc ghi đè volume production.
-- [ ] Kiểm tra site trên thiết bị thật, nhập logo chính thức nếu cần và xác nhận từ Ghost Admin chính.
-- [ ] Chuẩn bị SMTP giao dịch production và gửi thử tới hộp thư kiểm thử. Cấu hình Mailgun riêng cho newsletter khi cần phát hành qua email.
-- [ ] Chuẩn bị workspace và token Tinybird nếu cần đo lưu lượng.
-- [ ] Trỏ DNS, xác minh HTTPS và gửi sitemap trong Search Console sau triển khai.
-- [ ] Diễn tập khôi phục trên VPS/domain production khi có máy chủ; hiện mới xác minh staging cục bộ.
+Phạm vi: demo môn Mã nguồn mở trên môi trường cục bộ/LAN; không yêu cầu production. Danh sách này phân biệt bằng chứng đã có, việc còn thực sự cần làm trước buổi trình bày và hạng mục production ngoài phạm vi.
+
+## Đã có bằng chứng
+
+- [x] Ghost 6.82.0, MySQL 8.0.46 và theme `moc-blog` hoạt động trên blog chính.
+- [x] Tùy biến giao diện, trang chủ/bài viết/About, responsive, tìm kiếm tiếng Việt dấu/không dấu và điều hướng.
+- [x] Quản trị nội dung, tag, lịch xuất bản và luồng seed theo slug đã được kiểm thử theo các ca ghi trong [test cases](test-cases.md).
+- [x] Portal/Members và email xác thực được kiểm thử trên staging bằng Mailpit; chủ dự án đã xác nhận đăng nhập Ghost Admin và nhận email.
+- [x] Metadata SEO, canonical, sitemap, robots.txt và `noindex,follow` cho trang tìm kiếm được kiểm tra cục bộ.
+- [x] Truy cập Ghost qua Wi-Fi LAN bằng điện thoại thật được chủ dự án xác nhận. MySQL không publish port, Mailpit UI chỉ bind loopback; Firewall không bị thay đổi.
+- [x] Backup và restore được diễn tập trên staging độc lập, giữ nguyên volume blog chính.
+- [x] `npm.cmd test` đạt 3/3; ảnh minh chứng hiện có 17 PNG, cả 17 đều được liệt kê.
+- [x] README, kiến trúc, use case, test case, báo cáo 5 chương, demo script, hướng dẫn và bảo mật đã được đối chiếu về trạng thái Analytics thực tế.
+- [x] Tài liệu không chứa giá trị credential theo rà soát pattern; `.env` và `backups/` bị Git ignore. `.env.example` là template; match API key là dòng comment có định dạng không hợp lệ cho khóa Ghost thật. `scripts/seed.mjs` đọc khóa từ môi trường, không chứa khóa hard-code.
+
+## Còn cần cho buổi trình bày
+
+- [ ] Đọc và tập dượt [kịch bản demo 8 phút](demo-script.md), chuẩn bị các tab và ảnh fallback, tránh sửa/xóa dữ liệu khi demo.
+- [ ] Hoàn thiện slide/bản báo cáo nộp môn theo [nội dung 5 chương](report-content.md), bổ sung tên nhóm/lớp/giảng viên và hình thức trình bày theo yêu cầu của giảng viên (thông tin này chưa có trong repository).
+- [ ] Nếu muốn trình bày Analytics như chức năng đã chạy: trước hết làm rõ mâu thuẫn plan CLI `Enterprise`/Billing UI `Free`, xác nhận không phát sinh phí và được chủ dự án cho phép; sau đó mới chạy quy trình 3–5 lượt truy cập thật. Đến lúc đó QA-39 vẫn là **NOT RUN**; không dùng dữ liệu giả.
+- [ ] Nếu blocker Analytics chưa được giải quyết trước buổi nộp, giữ nguyên kết luận “chưa kiểm thử thực tế” trong báo cáo/demo; không cần tích hợp Analytics vào blog chính để hoàn thành demo cục bộ.
+
+## Còn thiếu ảnh nếu Analytics được kiểm thử sau này
+
+- [ ] Ghost Admin Analytics hiển thị Page Views, Unique Visitors và Top Pages từ sự kiện thật.
+- [ ] Bằng chứng event ingestion và kết quả Sources/Devices nếu dữ liệu thật có các chiều đó; che credential và thông tin tài khoản.
+- [ ] Ảnh Billing UI Free đã che thông tin nhận dạng chỉ là tài liệu hỗ trợ giải thích mâu thuẫn, không thay thế runtime evidence.
+
+Ảnh điện thoại thật là bổ sung tùy chọn: truy cập đã được chủ dự án xác nhận, còn `mobile.png` hiện có chỉ là viewport trình duyệt.
+
+## Ngoài phạm vi demo môn học (không phải blocker bàn giao HUMG)
+
+- Domain, VPS, DNS, HTTPS công khai và Google Search Console.
+- SMTP production/newsletter Mailgun và gửi email ra ngoài.
+- Restore đầy đủ trên VPS, giám sát/backup production.
+- Tích hợp Web Analytics vào Compose blog chính; chỉ xem xét sau khi staging có kết quả thật và được chủ dự án phê duyệt.
+
+Không xóa volume, khởi động Analytics staging, phát sinh chi phí, hoặc chạy `git add`, `git commit`, `git push` như một phần của checklist này.

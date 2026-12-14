@@ -1,6 +1,6 @@
 # Bối cảnh dự án Quan's Space
 
-Cập nhật lần cuối ngày 13/12/2026.
+Cập nhật lần cuối ngày 14/12/2026.
 
 ## Tổng quan
 
@@ -201,6 +201,7 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 | 13/12/2026 | Xác minh SMTP và log sau khi Docker Engine hoạt động lại | `PROJECT_CONTEXT.md`, `docs/test-cases.md` | Ghost, MySQL, Mailpit đang chạy; MySQL/Mailpit healthy. Biến SMTP trong Ghost khớp cấu hình mong muốn, TCP tới `mailpit:1025` thành công, Mailpit có 2 thư đăng ký và log Ghost/Admin có phản hồi thành công. Chủ dự án xác nhận đăng nhập giao diện Admin thành công và đã nhận email trong Mailpit. Không sửa SMTP, dữ liệu/volume; không git add/commit/push. |
 | 13/12/2026 | Thêm và kiểm tra overlay LAN cho Ghost | `compose.lan.yml`, `README.md`, `PROJECT_CONTEXT.md`, `docs/test-cases.md` | Compose hợp nhất có duy nhất `192.168.1.231:2368:2368`; Mailpit chỉ bind loopback, MySQL không publish port. HTTP, CSS/JS, tìm kiếm, scheduler và truy cập điện thoại do chủ dự án xác nhận đều đạt. Bài QA scheduler được giữ ở draft. Firewall vẫn bật, profile Wi-Fi hiện Private; không chỉnh Firewall. Giữ nguyên volume, không ảnh hưởng Analytics staging, không git add/commit/push. |
 | 13/12/2026 | Đối chiếu Web Analytics staging, plan Tinybird và phương án tích hợp (Giai đoạn 3) | `PROJECT_CONTEXT.md`, `README.md`, `docs/architecture.md`, `docs/deployment.md`, `docs/test-cases.md`, `docs/user-guide.md`, `docs/final-checklist.md`, `docs/report-content.md`, `docs/demo-script.md`, `docs/screenshots/README.md` | Staging có Ghost/MySQL/Caddy/Traffic Analytics; Caddy validate và TCP nội bộ đạt, nhưng chưa xác minh tracker event hay Cloud metrics. CLI báo Enterprise trái với Cloud UI Free; dừng các thao tác billing-risk. Ghi rõ ranh giới blog chính/staging, lộ credential cần xoay vòng, phương án tích hợp cần backup/duyệt và Umami fallback. Không thay đổi hệ thống chính, không tạo event giả, không git add/commit/push. |
+| 13/12/2026 |Đồng bộ GitHub thành công|
 
 ## Cách cập nhật
 

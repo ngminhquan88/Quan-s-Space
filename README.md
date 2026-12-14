@@ -1,6 +1,6 @@
 # Quan's Space — blog cá nhân với Ghost CMS
 
-Cập nhật lần cuối ngày 13/12/2026.
+Cập nhật lần cuối ngày 14/12/2026.
 
 Blog tiếng Việt dùng Ghost CMS, MySQL 8, Docker Compose và theme Handlebars riêng. Ghost cung cấp trang quản trị, bài viết/trang, thành viên và SEO; theme cung cấp giao diện đáp ứng cho điện thoại, tìm kiếm bài viết và các nút đăng ký thành viên. Web Analytics chưa được xác minh bằng lượt truy cập thật và chưa tích hợp vào blog chính.
 
@@ -79,7 +79,7 @@ Ghost chỉ nhận cấu hình SMTP Mailpit khi Compose được chạy với **
 docker compose -f docker-compose.yml -f compose.mailpit.yml up -d --force-recreate ghost
 ```
 
-Mailpit nhận SMTP trong mạng nội bộ tại `mailpit:1025`; kết nối không dùng TLS và không cần thông tin xác thực. Lệnh trên giữ nguyên các volume. Kiểm tra cấu hình đã hợp nhất bằng `docker compose -f docker-compose.yml -f compose.mailpit.yml config --quiet`, sau đó kiểm tra `docker compose ps` và log Ghost. Không chạy `docker compose down -v`.
+Mailpit nhận SMTP trong mạng nội bộ tại `mailpit:1025`; kết nối không dùng TLS và không cần thông tin xác thực. Email được Mailpit lưu trong SQLite database trên volume `mailpit_data`, nên vẫn còn sau khi tạo lại container. Volume này bị xóa nếu chạy `docker compose down -v`; tránh lệnh đó nếu muốn giữ email. Lệnh trên giữ nguyên các volume. Kiểm tra cấu hình đã hợp nhất bằng `docker compose -f docker-compose.yml -f compose.mailpit.yml config --quiet`, sau đó kiểm tra `docker compose ps` và log Ghost. Không chạy `docker compose down -v`.
 
 Quay lại cấu hình mặc định bằng `docker compose up -d ghost`. Nếu muốn tắt Mailpit, chạy `docker compose -f docker-compose.yml -f compose.mailpit.yml stop mailpit`.
 

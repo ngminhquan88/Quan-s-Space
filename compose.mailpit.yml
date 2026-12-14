@@ -15,3 +15,10 @@ services:
     restart: unless-stopped
     ports:
       - '127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025'
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mailpit_data:/data
+
+volumes:
+  mailpit_data:

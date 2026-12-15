@@ -12,11 +12,12 @@ flowchart LR
     Ghost -->|HTML, CSS, JavaScript| Browser
     Proxy[Caddy production] -.->|HTTPS từ trình duyệt| Ghost
     Ghost -.->|SMTP cục bộ theo override| Mailpit
+    Mailpit --> MailpitVolume[(mailpit_data)]
     Browser -.->|Khi bật Analytics| Traffic[Traffic Analytics]
     Traffic -.-> Tinybird
 ```
 
-- `docker-compose.yml` khởi động Ghost sau khi MySQL báo khỏe. Volume `ghost_db` lưu cơ sở dữ liệu. Volume `ghost_content` lưu nội dung trên đĩa của Ghost, gồm ảnh tải lên. Theme `content/themes/moc-blog/` được bind mount riêng để chỉnh sửa tại workspace.
+- `docker-compose.yml` khởi động Ghost sau khi MySQL báo khỏe. Volume `ghost_db` lưu cơ sở dữ liệu. Volume `ghost_content` lưu nội dung trên đĩa của Ghost, gồm ảnh tải lên. Khi bật `compose.mailpit.yml`, Mailpit lưu SQLite `/data/mailpit.db` trên Named Volume `mailpit_data`; chủ dự án xác nhận email được giữ sau khi khởi động lại máy tính (QA-40 PASS). Theme `content/themes/moc-blog/` được bind mount riêng để chỉnh sửa tại workspace.
 - `default.hbs` chứa khung HTML, `ghost_head` và `ghost_foot`. `index.hbs`, `post.hbs`, `page.hbs` và `page-search.hbs` hiển thị các loại trang. Header và footer lấy tên từ cài đặt Ghost và có logo chữ `Q.` mặc định.
 - `/search/` cần một trang Ghost đã xuất bản có slug `search`. Ghost render tối đa 100 bài đã xuất bản mới nhất vào HTML. JavaScript lọc tiêu đề, đoạn trích tối đa 40 từ và tag ở trình duyệt, rồi hiển thị tối đa 12 kết quả. Bài cũ hơn không nằm trong chỉ mục; kích thước HTML tăng theo số bài được lấy.
 - Ghost xử lý Portal, tài khoản thành viên, canonical, metadata chia sẻ và sitemap. Compose mặc định chạy Ghost và MySQL. Các override bật Mailpit thử nghiệm, Caddy production hoặc SMTP giao dịch khi có thông tin xác thực. Web Analytics cần cấu hình riêng theo bộ `ghost-docker`. [Tích hợp Tinybird](https://ghost.org/integrations/tinybird/)

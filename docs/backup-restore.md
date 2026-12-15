@@ -45,3 +45,9 @@ Sao lưu cấu hình, mã theme và cấu hình tuyến/redirect cùng bản ph�
 - Bản sao lưu nằm trong `backups/restore-validation-20261212-184550/`, thư mục bị `.gitignore` loại trừ. SQL có dữ liệu ứng dụng nên không đưa vào Git.
 
 Đây là kết quả restore staging cục bộ; chưa xác minh phục hồi trên VPS hoặc domain production.
+
+## Ranh giới dữ liệu Mailpit
+
+Email kiểm thử Mailpit được lưu trong SQLite `/data/mailpit.db` trên Docker Named Volume `mailpit_data`. Chủ dự án xác nhận email còn sau khi tắt và khởi động lại máy tính; đây là kiểm tra duy trì dữ liệu qua restart (QA-40 PASS), không phải một lần diễn tập backup/restore Mailpit.
+
+Các lệnh backup và restore ở trên chỉ sao lưu MySQL Ghost và thư mục content Ghost; chúng không bao gồm database SQLite của Mailpit. Named Volume giữ email qua vòng đời container và khởi động lại, nhưng không thay thế bản sao lưu độc lập và sẽ bị xóa nếu volume bị xóa (ví dụ `docker compose down -v`). Nếu email QA cần được lưu trữ/khôi phục như một phần của backup, cần bổ sung và kiểm thử quy trình backup SQLite Mailpit riêng; không thực hiện thay đổi đó trong lượt cập nhật này.

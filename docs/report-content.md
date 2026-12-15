@@ -37,7 +37,7 @@ Yêu cầu trọng tâm là giữ khả năng xuất bản của Ghost, cung c�
 
 ### 2.3. Kiến trúc và giới hạn
 
-Blog chính dùng Ghost 6.82.0, MySQL 8.0.46, Docker Compose và theme `moc-blog`. Ghost/Admin giao tiếp với MySQL trong mạng Compose; `ghost_db` và `ghost_content` giữ cơ sở dữ liệu và nội dung. LAN overlay bind Ghost tại `192.168.1.231:2368`; MySQL không publish port và Mailpit UI chỉ bind loopback. Analytics staging là project riêng, không dùng volume blog chính.
+Blog chính dùng Ghost 6.82.0, MySQL 8.0.46, Docker Compose và theme `moc-blog`. Ghost/Admin giao tiếp với MySQL trong mạng Compose; `ghost_db` và `ghost_content` giữ cơ sở dữ liệu và nội dung. Mailpit lưu SQLite `/data/mailpit.db` trên Named Volume `mailpit_data`; chủ dự án xác nhận email còn sau khi tắt và khởi động lại máy tính (QA-40 PASS). LAN overlay bind Ghost tại `192.168.1.231:2368`; MySQL không publish port và Mailpit UI chỉ bind loopback. Analytics staging là project riêng, không dùng volume blog chính.
 
 Tìm kiếm chỉ bao gồm tối đa 100 bài đã xuất bản mới nhất và hiển thị tối đa 12 kết quả. SMTP production, newsletter, domain công khai và lập chỉ mục Search Console chưa nằm trong demo được xác minh. Tinybird CLI `Enterprise` mâu thuẫn với Billing UI `Free`; vì vậy không khởi động Analytics staging hoặc tạo lượt truy cập trong trạng thái hiện tại.
 
@@ -64,13 +64,13 @@ Analytics staging `qspace-ghost-analytics-20261213` có Caddy, Ghost, MySQL, Tra
 | Tìm kiếm | Khả năng phụ thuộc theme | Trang tìm kiếm riêng, dấu/không dấu, bàn phím | Truy vấn thực tế đạt; chỉ lập chỉ mục 100 bài mới nhất |
 | Thành viên và email | Ghost Portal/Members | Dùng Portal; email kiểm thử đến Mailpit | Đăng ký, xác thực và login được kiểm thử trên staging; Mailpit được chủ dự án xác nhận |
 | SEO | Ghost metadata, canonical, sitemap | Dùng metadata Ghost; About/Search có mô tả; Search `noindex,follow` | Kiểm tra cục bộ; không có domain/Search Console công khai |
-| Triển khai và dữ liệu | Phụ thuộc cách cài Ghost | Compose, MySQL, volumes, Mailpit/LAN overlay; backup/restore staging đã diễn tập | Không triển khai VPS; không xóa volume |
+| Triển khai và dữ liệu | Phụ thuộc cách cài Ghost | Compose, MySQL, volumes, Mailpit/LAN overlay; email Mailpit còn sau khởi động lại máy tính (QA-40 PASS); backup/restore staging đã diễn tập | Backup/restore hiện tại bao gồm database và content Ghost, không bao gồm SQLite email Mailpit; không triển khai VPS; không xóa volume |
 | Web Analytics | Tích hợp riêng Tinybird khi self-host | Chưa có trên blog chính; staging resource metadata có nhưng chưa kiểm thử runtime | Billing UI Free và CLI Enterprise mâu thuẫn; QA-39 NOT RUN |
 
 `npm.cmd test` đạt 3/3. Các test case chi tiết và kết quả có phạm vi cụ thể trong [bảng kiểm thử](test-cases.md). Không suy diễn từ cấu hình hoặc resource inventory thành số liệu người đọc thực tế; 4 Members được báo cáo không phải Page Views.
 
 ## Chương 5: Kết luận
 
-Quan's Space minh họa việc mở rộng Ghost CMS bằng theme, tìm kiếm, seed dữ liệu mẫu và cấu hình Compose mà vẫn giữ Ghost làm trung tâm quản trị nội dung. Các luồng cốt lõi có bằng chứng kiểm thử, bao gồm tìm kiếm tiếng Việt, nội dung, email QA qua Mailpit, SEO cục bộ, LAN và backup/restore staging.
+Quan's Space minh họa việc mở rộng Ghost CMS bằng theme, tìm kiếm, seed dữ liệu mẫu và cấu hình Compose mà vẫn giữ Ghost làm trung tâm quản trị nội dung. Các luồng cốt lõi có bằng chứng kiểm thử, bao gồm tìm kiếm tiếng Việt, nội dung, email QA qua Mailpit (dữ liệu còn sau khi khởi động lại máy tính theo xác nhận của chủ dự án), SEO cục bộ, LAN và backup/restore staging.
 
-Giới hạn quan trọng nhất là Web Analytics chưa được chứng minh bằng event thật. Plan được chủ dự án xác nhận trên Billing UI là Free, nhưng CLI workspace vẫn báo Enterprise; do đó không khởi động staging, không tuyên bố các chỉ số hoạt động và giữ QA-39 là NOT RUN. Công việc còn lại cho bài thuyết trình là trình bày đúng bằng chứng hiện có, giải thích giới hạn này và chỉ thực hiện Analytics nếu blocker được làm rõ, không phát sinh chi phí, và chủ dự án cho phép. VPS, domain, SMTP production, Search Console và tích hợp Analytics vào blog chính là phạm vi production/tiếp theo, không phải điều kiện để demo cục bộ HUMG.
+Giới hạn quan trọng nhất là Web Analytics chưa được chứng minh bằng event thật. Plan được chủ dự án xác nhận trên Billing UI là Free, nhưng CLI workspace vẫn báo Enterprise; do đó không khởi động staging, không tuyên bố các chỉ số hoạt động và giữ QA-39 là NOT RUN. Công việc còn lại cho bài thuyết trình là tập dượt demo, hoàn thiện slide/bản nộp theo yêu cầu lớp, trình bày đúng bằng chứng hiện có và giải thích giới hạn Analytics. Chỉ thực hiện Analytics nếu blocker được làm rõ, không phát sinh chi phí và chủ dự án cho phép. VPS, domain, SMTP production, Search Console và tích hợp Analytics vào blog chính là phạm vi production/tiếp theo, không phải điều kiện để demo cục bộ HUMG.

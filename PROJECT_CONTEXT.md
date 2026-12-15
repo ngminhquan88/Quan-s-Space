@@ -1,6 +1,6 @@
 # Bối cảnh dự án Quan's Space
 
-Cập nhật lần cuối ngày 14/12/2026.
+Cập nhật lần cuối ngày 15/12/2026.
 
 ## Tổng quan
 
@@ -9,10 +9,10 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 ## Tóm tắt bàn giao HUMG (hiện trạng)
 
 - Phạm vi là thuyết trình môn Mã nguồn mở tại HUMG, demo cục bộ/LAN; không yêu cầu production. Repository không có bản đặc tả môn học độc lập, nên đối chiếu theo README, use case, test case và mục tiêu blog cá nhân trong tài liệu dự án.
-- Phần blog chính đã có bằng chứng về giao diện, tìm kiếm, quản trị nội dung, SEO cục bộ, Portal/Mailpit và truy cập Wi-Fi từ điện thoại. Backup/restore đã diễn tập trên staging riêng; unit test gần nhất được ghi nhận 3/3. Không chạy lại các kiểm thử đã có đủ bằng chứng.
+- Phần blog chính đã có bằng chứng về giao diện, tìm kiếm, quản trị nội dung, SEO cục bộ, Portal/Mailpit và truy cập Wi-Fi từ điện thoại. Ngày 15/12, chủ dự án xác nhận email Mailpit còn sau khi khởi động lại máy tính (QA-40 PASS); cấu hình SQLite `/data/mailpit.db` dùng Named Volume `mailpit_data`. Điện thoại thật truy cập thành công qua Wi-Fi LAN ngày 14/12, có ảnh minh chứng. Backup/restore đã diễn tập trên staging riêng; unit test gần nhất được ghi nhận 3/3. Không chạy lại các kiểm thử đã có đủ bằng chứng.
 - Web Analytics blog chính chưa tích hợp. Billing UI Free và usage 0 do chủ dự án xác nhận; tài liệu Tinybird mô tả plan ở cấp Organization, nhưng CLI 5.0.4 của workspace đúng vẫn báo `Enterprise`. GET chỉ đọc đã xác minh metadata 10 datasource, 43 pipe, endpoint và token names; đây không phải bằng chứng event/metric. Ghost/Traffic Analytics staging đang dừng, Caddy/MySQL còn chạy. Không khởi động hoặc tạo lượt truy cập khi blocker chưa rõ.
 - `QA-39` tiếp tục **NOT RUN**. Không có Page Views, Unique Visitors, Top Pages, Sources hoặc Devices nào được xác minh bằng dữ liệu người đọc thật. Không cần tích hợp Analytics vào blog chính để hoàn thành demo cục bộ.
-- Danh sách ảnh hiện có đủ 17 PNG và 17 liên kết; chưa có ảnh Analytics metrics thật. Kịch bản demo được chuẩn bị 8 phút, nội dung báo cáo theo đúng 5 chương. Việc còn lại cho buổi trình bày là tập dượt, hoàn thiện slide/bản nộp theo yêu cầu lớp, và giữ minh bạch phần Analytics chưa kiểm thử.
+- Danh sách ảnh trong repository hiện có 17 PNG và 17 liên kết; chưa có ảnh Analytics metrics thật. Chủ dự án có ảnh minh chứng truy cập trên điện thoại, nhưng ảnh `mobile.png` trong repository vẫn là viewport trình duyệt. Kịch bản demo được chuẩn bị 8 phút, nội dung báo cáo theo đúng 5 chương. Việc còn lại cho buổi trình bày là tập dượt, hoàn thiện slide/bản nộp theo yêu cầu lớp, và giữ minh bạch phần Analytics chưa kiểm thử.
 - Rà soát bảo mật: `.env` và backup bị Git ignore; không thấy credential thực trong các pattern match sau khi phân loại mẫu `.env.example` và tham chiếu biến môi trường trong seed script. Giá trị token không được in/lưu. Không git add/commit/push.
 - Các việc production như VPS/domain, HTTPS, SMTP/newsletter production, Search Console và restore trên VPS không phải blocker cho bài tập lớn.
 
@@ -141,7 +141,7 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 - Áp dụng overlay với project `blogcnhn`; chỉ Ghost được recreate, MySQL và Mailpit tiếp tục chạy. Ghost, Mailpit và MySQL giữ cấu hình SMTP hiện có (`mailpit:1025`, không TLS).
 - Kiểm tra từ máy chủ qua IP LAN: `/`, `/search/`, `/about/`, `/ghost/` và ba bài mẫu đều HTTP 200; `site.css`/`site.js` HTTP 200. Trình duyệt tìm kiếm `công nghệ` trả đúng một bài.
 - Từ trong container Ghost, URL LAN trả HTTP 200. Tạo một bài QA lịch đăng để kiểm tra scheduler: Ghost tự chuyển sang published; bài sau đó được chuyển về draft và giữ lại, không xóa. Không gửi email QA hoặc tạo dữ liệu Analytics.
-- Windows Firewall đang bật. Profile Wi-Fi ban đầu là `Public`; sau khi chủ dự án xác nhận điện thoại truy cập thành công, kiểm tra chỉ đọc cho thấy profile hiện `Private`. Không thay đổi Firewall từ phía trợ lý; do điện thoại đã truy cập được nên chưa cần thêm rule. Lệnh rule giới hạn TCP 2368 từ `192.168.1.0/24` trong profile Private được ghi trong README để dùng nếu kết nối bị chặn sau này.
+- Windows Firewall đang bật. Profile Wi-Fi ban đầu là `Public`; kiểm tra sau đó cho thấy profile `Private`. Ngày 14/12, chủ dự án xác nhận điện thoại truy cập thành công sau khi mở TCP 2368 trên Windows Firewall. Không thay đổi Firewall trong lượt cập nhật tài liệu này. README giữ lệnh tạo rule giới hạn TCP 2368 từ `192.168.1.0/24` trong profile Private cho trường hợp cần thiết về sau; kiểm tra rule hiện có trước khi tạo mới.
 - Chuyển về localhost bằng cách bỏ `compose.lan.yml` khỏi lệnh Compose và giữ `-p blogcnhn` cùng `compose.mailpit.yml`; xem README. Không xóa volume, không git add/commit/push.
 
 ## Kiểm thử sau cập nhật nhận diện ngày 11/12/2026
@@ -159,6 +159,14 @@ Quan's Space là blog cá nhân tiếng Việt. Ghost cung cấp trang quản tr
 - Logo tải lên và thao tác lịch qua giao diện Ghost chưa được xác nhận riêng; các chức năng nội dung/lịch đã có bằng chứng qua API/trình duyệt và không phải blocker cho demo nếu không trình diễn các thao tác đó.
 - SMTP production/newsletter, restore VPS, domain/HTTPS và Search Console thuộc phạm vi production, không cần hoàn thành cho buổi demo HUMG.
 - Tìm kiếm giới hạn ở 100 bài mới nhất; nếu nội dung vượt giới hạn, hướng phát triển là phân trang hoặc truy vấn Content API.
+
+## Cập nhật tiến độ ngày 15/12/2026
+
+- Chủ dự án xác nhận email Mailpit được giữ sau khi tắt và khởi động lại máy tính. Cấu hình hiện có dùng SQLite `/data/mailpit.db` trên Docker Named Volume `mailpit_data`; đánh dấu QA-40 **PASS**. Không thay đổi chức năng, không xóa hoặc sửa dữ liệu/volume. Backup hiện có cho Ghost không bao gồm database Mailpit; xem [ranh giới dữ liệu Mailpit](docs/backup-restore.md#ranh-giới-dữ-liệu-mailpit).
+- Chủ dự án xác nhận ngày 14/12 điện thoại thật truy cập blog qua Wi-Fi LAN thành công sau khi mở cổng TCP 2368 trên Windows Firewall, và đã có ảnh minh chứng. Thông tin này là xác nhận của chủ dự án; không thay đổi Firewall trong lượt cập nhật này.
+- QA-39 tiếp tục **NOT RUN**. Không khởi động Analytics staging, không phát sinh lượt truy cập, không thay đổi chức năng đang hoạt động. Không stage, commit hoặc push.
+- Các việc còn lại để bàn giao bài tập lớn: tập dượt kịch bản demo, hoàn thiện slide/bản báo cáo theo yêu cầu lớp (tên nhóm/lớp/giảng viên và định dạng nộp), đưa ảnh điện thoại thật vào gói nộp nếu cần; Analytics vẫn chưa phải điều kiện bàn giao và chỉ được kiểm thử sau khi blocker chi phí được làm rõ, có chấp thuận.
+- Cập nhật tài liệu trong lượt này: `PROJECT_CONTEXT.md`, `README.md`, `docs/test-cases.md`, `docs/final-checklist.md`, `docs/report-content.md`, `docs/architecture.md`, `docs/backup-restore.md`. Không chạy lại test hay dịch vụ vì thay đổi chỉ ghi nhận xác nhận của chủ dự án và tài liệu.
 
 ## Đợt hoàn thiện ngày 11/12/2026
 

@@ -8,8 +8,9 @@ Phạm vi: demo môn Mã nguồn mở trên môi trường cục bộ/LAN; khôn
 - [x] Tùy biến giao diện, trang chủ/bài viết/About, responsive, tìm kiếm tiếng Việt dấu/không dấu và điều hướng.
 - [x] Quản trị nội dung, tag, lịch xuất bản và luồng seed theo slug đã được kiểm thử theo các ca ghi trong [test cases](test-cases.md).
 - [x] Portal/Members và email xác thực được kiểm thử trên staging bằng Mailpit; chủ dự án đã xác nhận đăng nhập Ghost Admin và nhận email.
+- [x] Chủ dự án xác nhận email Mailpit còn sau khi tắt và khởi động lại máy tính; SQLite `/data/mailpit.db` dùng Named Volume `mailpit_data` (QA-40: PASS).
 - [x] Metadata SEO, canonical, sitemap, robots.txt và `noindex,follow` cho trang tìm kiếm được kiểm tra cục bộ.
-- [x] Truy cập Ghost qua Wi-Fi LAN bằng điện thoại thật được chủ dự án xác nhận. MySQL không publish port, Mailpit UI chỉ bind loopback; Firewall không bị thay đổi.
+- [x] Điện thoại thật truy cập Ghost qua Wi-Fi LAN thành công ngày 14/12/2026 sau khi mở TCP 2368 trên Windows Firewall; chủ dự án có ảnh minh chứng. MySQL không publish port, Mailpit UI chỉ bind loopback.
 - [x] Backup và restore được diễn tập trên staging độc lập, giữ nguyên volume blog chính.
 - [x] `npm.cmd test` đạt 3/3; ảnh minh chứng hiện có 17 PNG, cả 17 đều được liệt kê.
 - [x] README, kiến trúc, use case, test case, báo cáo 5 chương, demo script, hướng dẫn và bảo mật đã được đối chiếu về trạng thái Analytics thực tế.
@@ -28,7 +29,7 @@ Phạm vi: demo môn Mã nguồn mở trên môi trường cục bộ/LAN; khôn
 - [ ] Bằng chứng event ingestion và kết quả Sources/Devices nếu dữ liệu thật có các chiều đó; che credential và thông tin tài khoản.
 - [ ] Ảnh Billing UI Free đã che thông tin nhận dạng chỉ là tài liệu hỗ trợ giải thích mâu thuẫn, không thay thế runtime evidence.
 
-Ảnh điện thoại thật là bổ sung tùy chọn: truy cập đã được chủ dự án xác nhận, còn `mobile.png` hiện có chỉ là viewport trình duyệt.
+Chủ dự án xác nhận có ảnh minh chứng điện thoại thật. Ảnh `mobile.png` hiện trong repository vẫn là viewport trình duyệt; nếu cần nộp ảnh chụp thật cùng repository, hãy bổ sung đúng ảnh gốc vào thư mục minh chứng và cập nhật danh mục. Không dùng ảnh viewport để thay thế ảnh điện thoại thật.
 
 ## Ngoài phạm vi demo môn học (không phải blocker bàn giao HUMG)
 

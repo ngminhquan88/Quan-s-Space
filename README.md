@@ -1,6 +1,6 @@
 # Quan's Space — blog cá nhân với Ghost CMS
 
-Cập nhật lần cuối ngày 14/12/2026.
+Cập nhật lần cuối ngày 15/12/2026.
 
 Blog tiếng Việt dùng Ghost CMS, MySQL 8, Docker Compose và theme Handlebars riêng. Ghost cung cấp trang quản trị, bài viết/trang, thành viên và SEO; theme cung cấp giao diện đáp ứng cho điện thoại, tìm kiếm bài viết và các nút đăng ký thành viên. Web Analytics chưa được xác minh bằng lượt truy cập thật và chưa tích hợp vào blog chính.
 
@@ -79,7 +79,7 @@ Ghost chỉ nhận cấu hình SMTP Mailpit khi Compose được chạy với **
 docker compose -f docker-compose.yml -f compose.mailpit.yml up -d --force-recreate ghost
 ```
 
-Mailpit nhận SMTP trong mạng nội bộ tại `mailpit:1025`; kết nối không dùng TLS và không cần thông tin xác thực. Email được Mailpit lưu trong SQLite database trên volume `mailpit_data`, nên vẫn còn sau khi tạo lại container. Volume này bị xóa nếu chạy `docker compose down -v`; tránh lệnh đó nếu muốn giữ email. Lệnh trên giữ nguyên các volume. Kiểm tra cấu hình đã hợp nhất bằng `docker compose -f docker-compose.yml -f compose.mailpit.yml config --quiet`, sau đó kiểm tra `docker compose ps` và log Ghost. Không chạy `docker compose down -v`.
+Mailpit nhận SMTP trong mạng nội bộ tại `mailpit:1025`; kết nối không dùng TLS và không cần thông tin xác thực. Mailpit lưu email trong SQLite tại `/data/mailpit.db`, trên named volume `mailpit_data`. Chủ dự án đã xác nhận email vẫn còn sau khi tắt và khởi động lại máy tính (QA-40: PASS); volume cũng giữ dữ liệu khi tạo lại container. Volume bị xóa nếu chạy `docker compose down -v`, vì vậy không dùng lệnh đó nếu muốn giữ email. Các lệnh Compose thông thường bên dưới không xóa volume. Kiểm tra cấu hình đã hợp nhất bằng `docker compose -f docker-compose.yml -f compose.mailpit.yml config --quiet`, sau đó kiểm tra `docker compose ps` và log Ghost.
 
 Quay lại cấu hình mặc định bằng `docker compose up -d ghost`. Nếu muốn tắt Mailpit, chạy `docker compose -f docker-compose.yml -f compose.mailpit.yml stop mailpit`.
 
@@ -97,7 +97,7 @@ docker compose -p blogcnhn -f docker-compose.yml -f compose.mailpit.yml -f compo
 
 Sau khi hợp nhất phải chỉ có một binding Ghost trên `192.168.1.231:2368`; MySQL không publish port và UI Mailpit vẫn chỉ bind `127.0.0.1:8025`. Volume database và content giữ nguyên. Mở `http://192.168.1.231:2368/` từ thiết bị cùng mạng Wi-Fi.
 
-Windows Firewall đang bật. Lúc kiểm tra ban đầu, profile Wi-Fi là **Public**; sau khi chủ dự án xác nhận điện thoại truy cập được, kiểm tra lại thấy profile là **Private**. Không mở cổng trên profile Public. Vì truy cập điện thoại đã thành công, không cần thêm Firewall rule lúc này. Nếu sau này kết nối bị chặn, chỉ khi đây là Wi-Fi nhà riêng đáng tin cậy, hãy tự chuyển profile sang Private (Settings → Network & internet → Wi-Fi → thuộc tính mạng → Network profile type → Private), hoặc mở PowerShell Administrator và chạy:
+Windows Firewall đang bật. Profile Wi-Fi được kiểm tra là **Private**. Ngày 14/12/2026, chủ dự án xác nhận điện thoại truy cập thành công sau khi mở TCP 2368 trên Windows Firewall. Không mở cổng trên profile Public; hiện không cần thêm hoặc tạo lại rule. Nếu sau này kết nối bị chặn, chỉ khi đây là Wi-Fi nhà riêng đáng tin cậy, hãy tự chuyển profile sang Private (Settings → Network & internet → Wi-Fi → thuộc tính mạng → Network profile type → Private), hoặc mở PowerShell Administrator và kiểm tra rule hiện có trước khi tạo rule mới:
 
 ```powershell
 Set-NetConnectionProfile -InterfaceAlias 'Wi-Fi' -NetworkCategory Private
@@ -144,7 +144,7 @@ docker compose restart ghost
 
 Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; tại thời điểm đối chiếu đầu lượt rà soát ngày 12/12/2026, `main` và `origin/main` cùng ở `ac42863`.
 
-## Trạng thái ngày 12/12/2026
+## Trạng thái kiểm thử đến ngày 15/12/2026
 
 - Chrome và Edge kiểm tra 4 trang ở 320, 390, 768, 1024 và 1440 px. Kiểm tra trình duyệt xác nhận font, menu, tìm kiếm và Portal. Logo tải lên và fallback đã được xác minh trên Ghost QA độc lập.
 - QA nội dung đã kiểm tra nháp, xuất bản, hủy xuất bản, tự xuất bản khi đến lịch, tag, tác giả, trang và ảnh. Dùng URL mặc định dạng IP để bộ lập lịch kết nối được trong container. Nếu `.env` cũ còn trỏ `localhost`, đổi `GHOST_URL` sang `http://127.0.0.1:2368` và nạp lại dịch vụ Ghost.
@@ -152,7 +152,7 @@ Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Qu
 - About và Tìm kiếm có mô tả tiếng Việt. Sitemaps, robots.txt, canonical và metadata được kiểm tra. Trang Tìm kiếm áp dụng `noindex,follow`.
 - `npm.cmd test` đạt 3/3. Hai lần seed đều tạo 0, bỏ qua 3. GScan sau rà soát báo 0 lỗi và 2 cảnh báo không chặn.
 - Cài đặt thử từ clone GitHub độc lập thành công với Compose project, cổng 2370/8027 và volume riêng; Ghost, Admin, Mailpit trả HTTP 200 và unit test đạt 3/3.
-- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra; ngày 12/12 đã phục hồi thử database và nội dung trên staging độc lập, giữ nguyên volume blog chính. Chủ dự án xác nhận điện thoại thật truy cập qua Wi-Fi ngày 13/12. Restore VPS, SMTP production, newsletter, Web Analytics runtime, HTTPS và lập chỉ mục công khai không thuộc phạm vi demo cục bộ HUMG.
+- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra; ngày 12/12 đã phục hồi thử database và nội dung trên staging độc lập, giữ nguyên volume blog chính. Điện thoại thật truy cập thành công blog qua Wi-Fi LAN ngày 14/12 sau khi mở TCP 2368 trên Windows Firewall; chủ dự án có ảnh minh chứng. Ngày 15/12, chủ dự án xác nhận email Mailpit vẫn được lưu sau khi tắt và khởi động lại máy tính. Restore VPS, SMTP production, newsletter, Web Analytics runtime, HTTPS và lập chỉ mục công khai không thuộc phạm vi demo cục bộ HUMG.
 - Các file sửa lần này được liệt kê trong [nhật ký dự án](PROJECT_CONTEXT.md#nhật-ký-công-việc-và-các-file-đã-chỉnh-sửa).
 
 ## Tài liệu dự án

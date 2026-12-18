@@ -1,8 +1,8 @@
 # Quan's Space — blog cá nhân với Ghost CMS
 
-Cập nhật lần cuối ngày 15/12/2026.
+Cập nhật lần cuối ngày 16/12/2026.
 
-Blog tiếng Việt dùng Ghost CMS, MySQL 8, Docker Compose và theme Handlebars riêng. Ghost cung cấp trang quản trị, bài viết/trang, thành viên và SEO; theme cung cấp giao diện đáp ứng cho điện thoại, tìm kiếm bài viết và các nút đăng ký thành viên. Web Analytics chưa được xác minh bằng lượt truy cập thật và chưa tích hợp vào blog chính.
+Blog tiếng Việt dùng Ghost CMS, MySQL 8, Docker Compose và theme Handlebars riêng. Ghost cung cấp trang quản trị, bài viết/trang, thành viên và SEO; theme cung cấp giao diện đáp ứng cho điện thoại, tìm kiếm bài viết và các nút đăng ký thành viên. Ảnh dashboard staging do chủ dự án cung cấp ngày 16/12 ghi 6 Total Views và 1 Unique Visitor trong 30 ngày; Web Analytics vẫn chưa tích hợp vào blog chính.
 
 ## Yêu cầu
 
@@ -56,7 +56,7 @@ Importer tạo ba bài viết mẫu đã xuất bản. Những slug đã có s�
 - **Tìm kiếm:** trang `/search/` lọc tiêu đề, đoạn trích và tag trong tối đa 100 bài đã xuất bản mới nhất. Hỗ trợ từ khóa tiếng Việt có dấu hoặc không dấu, `Ctrl+K` / `⌘K` và phím `Escape`.
 - **Thành viên:** đăng ký và quản lý thành viên qua Ghost Portal và mục **Members**.
 - **SEO:** điền metadata và ảnh chia sẻ trong trình soạn thảo; Ghost tự xuất canonical, Open Graph và metadata SEO vào `{{ghost_head}}`.
-- **Phân tích:** Members/Growth mặc định của Ghost không phải thống kê lượt xem. Blog chính chưa có Web Analytics. Staging riêng đã xác minh metadata datasource/pipe/endpoint và tên token bằng thao tác chỉ đọc; Billing UI được chủ dự án xác nhận Free nhưng CLI vẫn báo `Enterprise`. Chưa khởi động staging hoặc kiểm thử event/metric thật; xem [trạng thái và blocker](docs/deployment.md#trạng-thái-analytics-staging). [Tích hợp Tinybird](https://ghost.org/integrations/tinybird/)
+- **Phân tích:** Members/Growth mặc định của Ghost không phải thống kê lượt xem. Blog chính chưa có Web Analytics. Ảnh staging 30 ngày do chủ dự án cung cấp ngày 16/12 ghi 6 Total Views, 1 Unique Visitor, 0 Members, 0 Subscribers, Average Open Rate 0% và Average Click Rate 0%; Top Content, Traffic Sources, Devices chưa đủ bằng chứng (QA-39 PARTIAL). Ảnh Tinybird Cloud xác nhận Organization `quans-space` ở Free và workspace `quans_space_analytics` thuộc org đó; CLI 5.0.4 từng báo `Enterprise` nên mismatch vẫn chưa được giải thích, và không có bảo đảm tuyệt đối không phát sinh phí. Restore rehearsal QA-43 đã PASS; cutover vẫn cần các điều kiện bảo mật, Support và phê duyệt. Xem [trạng thái và phương án](docs/deployment.md#trạng-thái-analytics-staging). [Tích hợp Tinybird](https://ghost.org/integrations/tinybird/)
 - **Điều hướng:** cấu hình menu trong **Settings → Navigation**.
 
 ## Kiểm thử và vận hành
@@ -142,9 +142,9 @@ docker compose restart ghost
 
 ## Mã nguồn
 
-Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; tại thời điểm đối chiếu đầu lượt rà soát ngày 12/12/2026, `main` và `origin/main` cùng ở `ac42863`.
+Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Quan-s-Space), nhánh `main`. Commit khởi tạo là `215e7d1`; mốc ngày 12/12/2026 là `ac42863`. Commit đồng bộ gần nhất được ghi nhận ngày 15/12/2026: `main` và `origin/main` cùng ở `1c23f66`. Các cập nhật tài liệu hiện tại vẫn ở working tree; chưa stage/commit/push.
 
-## Trạng thái kiểm thử đến ngày 15/12/2026
+## Trạng thái kiểm thử đến ngày 16/12/2026
 
 - Chrome và Edge kiểm tra 4 trang ở 320, 390, 768, 1024 và 1440 px. Kiểm tra trình duyệt xác nhận font, menu, tìm kiếm và Portal. Logo tải lên và fallback đã được xác minh trên Ghost QA độc lập.
 - QA nội dung đã kiểm tra nháp, xuất bản, hủy xuất bản, tự xuất bản khi đến lịch, tag, tác giả, trang và ảnh. Dùng URL mặc định dạng IP để bộ lập lịch kết nối được trong container. Nếu `.env` cũ còn trỏ `localhost`, đổi `GHOST_URL` sang `http://127.0.0.1:2368` và nạp lại dịch vụ Ghost.
@@ -152,7 +152,8 @@ Repository được quản lý trên [GitHub](https://github.com/ngminhquan88/Qu
 - About và Tìm kiếm có mô tả tiếng Việt. Sitemaps, robots.txt, canonical và metadata được kiểm tra. Trang Tìm kiếm áp dụng `noindex,follow`.
 - `npm.cmd test` đạt 3/3. Hai lần seed đều tạo 0, bỏ qua 3. GScan sau rà soát báo 0 lỗi và 2 cảnh báo không chặn.
 - Cài đặt thử từ clone GitHub độc lập thành công với Compose project, cổng 2370/8027 và volume riêng; Ghost, Admin, Mailpit trả HTTP 200 và unit test đạt 3/3.
-- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra; ngày 12/12 đã phục hồi thử database và nội dung trên staging độc lập, giữ nguyên volume blog chính. Điện thoại thật truy cập thành công blog qua Wi-Fi LAN ngày 14/12 sau khi mở TCP 2368 trên Windows Firewall; chủ dự án có ảnh minh chứng. Ngày 15/12, chủ dự án xác nhận email Mailpit vẫn được lưu sau khi tắt và khởi động lại máy tính. Restore VPS, SMTP production, newsletter, Web Analytics runtime, HTTPS và lập chỉ mục công khai không thuộc phạm vi demo cục bộ HUMG.
+- Restore rehearsal mới cho backup Analytics ngày 16/12 đạt QA-43 trong project/volume riêng: 7 posts, 4 members và 6 email khớp nguồn; Ghost/Admin route, search, theme CSS và Mailpit trả HTTP 200. Cả ba container rehearsal đã dừng, bốn volume được giữ lại; không kết nối Tinybird hoặc gửi event. Restore VPS, SMTP production, newsletter, HTTPS và lập chỉ mục công khai không thuộc phạm vi demo cục bộ HUMG.
+- Cấu hình Caddy và lệnh tạo bản sao lưu đã được kiểm tra; ngày 12/12 và 16/12 đã restore thử trong staging độc lập, không ghi vào volume blog chính. Điện thoại thật truy cập thành công blog qua Wi-Fi LAN ngày 14/12 sau khi mở TCP 2368 trên Windows Firewall; chủ dự án có ảnh minh chứng. Ngày 15/12, chủ dự án xác nhận email Mailpit vẫn được lưu sau khi tắt và khởi động lại máy tính. Web Analytics chưa triển khai trên blog chính.
 - Các file sửa lần này được liệt kê trong [nhật ký dự án](PROJECT_CONTEXT.md#nhật-ký-công-việc-và-các-file-đã-chỉnh-sửa).
 
 ## Tài liệu dự án

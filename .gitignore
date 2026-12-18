@@ -8,3 +8,9 @@ npm-debug.log*
 Thumbs.db
 
 database/backup.sql
+
+# Tinybird credentials
+.tinyb
+
+# Tinybird credentials
+.tinyb
